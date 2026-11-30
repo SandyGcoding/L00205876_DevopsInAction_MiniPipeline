@@ -173,3 +173,19 @@ The next step is to automate the Docker build, container testing, vulnerability 
 There were several build failures as I tried to improve security after Trivy identified over 54 High and Critical vulnerabilities.
 I changed the Docker base image to Alpine Linux, which significantly reduced the number of vulnerabilities. However, while the container passed the smoke test, Trivy continued to identify a vulnerability relating to an older version of setuptools referenced in pip's bundled SBOM.
 I modified my DockerFile to uninstall pip and setuptools from the runtime image. Build #32 was successful without relaxing the security requirements.
+
+Deploy – Kubernetes and Minikube
+
+Minikube was used to create a local Kubernetes environment for deploying the Butters Veg application.
+The initial deployment was performed manually to verify that Kubernetes could retrieve the approved Docker image from Docker Hub and successfully run the application.
+The deployment was then enhanced to include persistent storage, ensuring that changes to stock quantities were retained independently of the application container.
+The following tests were successfully completed:
+- Purchasing vegetables and confirming the updated stock quantity.
+- Deliberately deleting the application pod.
+- Verifying that Kubernetes automatically created a replacement pod.
+- Confirming that the updated stock quantities were retained.
+
+Following successful manual testing, the JenkinsFile was extended to automate the Kubernetes deployment. Jenkins now deploys the specific Docker image that has successfully passed the testing and security scanning stages.
+Kubernetes Secrets are used to provide the application's secret key without storing sensitive information in GitHub.
+The automated deployment was successful, and subsequent testing confirmed that business data was retained.
+This demonstrates automated deployment, application recovery and data persistence. The underlying Minikube cluster and Kubernetes Secret were provisioned manually.
