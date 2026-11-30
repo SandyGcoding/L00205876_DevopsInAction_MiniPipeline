@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: butters-veg
+
+spec:
+  replicas: 1
+
+  strategy:
+    type: Recreate
+
+  selector:
+    matchLabels:
+      app: butters-veg
+
+  template:
+    metadata:
+      labels:
+        app: butters-veg
+
+    spec:
+      containers:
+        - name: butters-veg
+          image: sandygcoding/butters-veg:dc5fed4e9a72a306b6ee090f8463c6d9b3c7180f
+
+          ports:
+            - containerPort: 5000
+
+          env:
+            - name: BUTTERS_VEG_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: butters-veg-secret
+                  key: BUTTERS_VEG_SECRET_KEY
