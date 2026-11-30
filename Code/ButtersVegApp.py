@@ -4,10 +4,17 @@ from openpyxl import load_workbook
 from threading import Lock
 import os
 from flask_wtf.csrf import CSRFProtect
+# Import a high-resolution timer to measure response times
+from time import perf_counter
+
+# Import Prometheus monitoring functions
+from prometheus_client import Counter, Histogram, generate_latest, CONTENT_TYPE_LATEST
+
 
 
 #Create web application, display HTML Template, receive customer information entered
-from flask import Flask, render_template, request
+#g and Response added for Monitoring
+from flask import Flask, render_template, request, g, Response 
 app = Flask(__name__)
 #Enable CSRF Portection and retrieve secret key from env variable not source code
 app.config["SECRET_KEY"] = os.environ["BUTTERS_VEG_SECRET_KEY"]
@@ -162,6 +169,52 @@ def Home():
         message=message
     )
 
+# Prometheus application monitoring
+
+# Create a counter to record the total number of HTTP requests
+# Categorise requests by HTTP method and response status
+RequestCount = Counter(
+    "butters_veg_http_requests_total",
+    "Total HTTP requests",
+    ["method", "status"]
+)
+
+# Create a histogram to measure application response times
+RequestDuration = Histogram(
+    "butters_veg_http_request_duration_seconds",
+    "HTTP request duration in seconds"
+)
+
+
+# Record the start time before Flask processes each request
+@app.before_request
+def StartRequestTimer():
+    g.RequestStart = perf_counter()
+
+
+# Record monitoring metrics after Flask processes each request
+@app.after_request
+def RecordRequestMetrics(response):
+
+    # Exclude Prometheus requests from website usage statistics
+    if request.endpoint != "Metrics":
+
+        # Increment the request counter by HTTP method and status
+        RequestCount.labels(request.method, str(response.status_code)).inc()
+
+        # Calculate and record the time taken to process the request
+        RequestDuration.observe(perf_counter() - g.RequestStart)
+
+    # Return the original response to the customer
+    return response
+
+
+# Create an endpoint for Prometheus to collect application metrics
+@app.route("/metrics")
+def Metrics():
+
+    # Return the latest metrics in Prometheus-compatible format
+    return Response(generate_latest(), content_type=CONTENT_TYPE_LATEST)
 
 # Start Flask web application
 if __name__ == "__main__":
