@@ -61,6 +61,7 @@ node ('Sandy') {
     }
     def ImageTag = ''
     def LocalImage = ''
+	def ReleaseImage = ''
 
     stage('Docker Build') {
 
@@ -150,7 +151,7 @@ node ('Sandy') {
                     echo %DOCKERHUB_TOKEN%| docker login --username "%DOCKERHUB_USERNAME%" --password-stdin
                 '''
 
-                def ReleaseImage = "${env.DOCKERHUB_USERNAME}/butters-veg:${ImageTag}"
+                ReleaseImage = "${env.DOCKERHUB_USERNAME}/butters-veg:${ImageTag}"
 
                 bat "docker tag ${LocalImage} ${ReleaseImage}"
 
@@ -165,8 +166,48 @@ node ('Sandy') {
             }
         }
     }
+	stage('Deploy - Kubernetes') {
+		echo 'Verifying Kubernetes connectivity'
+		bat 'kubectl --context minikube get nodes'
 
+		echo 'Verifying Kubernetes secret exists'
+		bat 'kubectl --context minikube get secret butters-veg-secret'
 
+		echo 'Configuring persistent storage'
+		bat 'kubectl --context minikube apply -f Deploy/PersistentStorage.yml'
 
+		echo 'Configuring Kubernetes service'
+		bat 'kubectl --context minikube apply -f Deploy/Service.yml'
 
+		echo "Deploying approved image ${ReleaseImage}"
+
+		withEnv(["RELEASE_IMAGE=${ReleaseImage}"]) {
+			powershell '''
+				$Deployment = Get-Content Deploy/Deployment.yml -Raw
+				$Deployment = $Deployment.Replace(
+					'BUTTERS_VEG_IMAGE',
+					$env:RELEASE_IMAGE
+				)
+
+				$Deployment | kubectl --context minikube apply -f -
+
+				if ($LASTEXITCODE -ne 0) {
+					exit $LASTEXITCODE
+				}
+			'''
+		}
+
+		echo 'Waiting for deployment to complete'
+		bat 'kubectl --context minikube rollout status deployment/butters-veg --timeout=180s'
+
+		echo 'Verifying deployment'
+		bat 'kubectl --context minikube get pods'
+		bat 'kubectl --context minikube get pvc'
+		bat 'kubectl --context minikube get services'
+
+		echo 'Verifying application responds successfully'
+		bat 'kubectl --context minikube exec deployment/butters-veg -- python -c "import urllib.request; print(urllib.request.urlopen(\'http://127.0.0.1:5000/\', timeout=10).status)"'
+
+		echo 'Butters Veg deployment successful'
+	}
 }
