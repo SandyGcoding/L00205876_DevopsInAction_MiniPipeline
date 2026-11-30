@@ -1,0 +1,48 @@
+# Build stage using Python 3.13 and Alpine Linux.
+FROM python:3.13-alpine AS builder
+
+WORKDIR /Build
+
+# Update the Python package installer.
+RUN python -m pip install --no-cache-dir --upgrade pip
+
+COPY Release/requirements.txt .
+
+# Install application runtime dependencies.
+RUN python -m pip install --no-cache-dir \
+    --prefix=/install -r requirements.txt
+
+
+# Minimal runtime stage.
+FROM python:3.13-alpine
+
+# Apply available Alpine security updates.
+RUN apk upgrade --no-cache
+
+# Update pip in the runtime image.
+RUN python -m pip install --no-cache-dir --upgrade pip
+
+# Remediate the setuptools vulnerability CVE-2025-47273.
+RUN python -m pip install --no-cache-dir --upgrade "setuptools>=78.1.1"
+
+WORKDIR /app
+
+COPY --from=builder /install /usr/local
+# Remove unnecessary package installation tools from the runtime image.
+RUN python -m pip uninstall -y setuptools pip
+
+# Create a non-root application user.
+RUN adduser -D appuser
+
+COPY --chown=appuser:appuser Code/ButtersVegApp.py .
+COPY --chown=appuser:appuser Code/Veg.xlsx .
+COPY --chown=appuser:appuser Code/templates/ ./templates/
+COPY --chown=appuser:appuser Code/static/ ./static/
+
+RUN chown appuser:appuser /app
+
+USER appuser
+
+EXPOSE 5000
+
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "1", "--threads", "4", "--access-logfile", "-", "ButtersVegApp:app"]
