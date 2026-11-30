@@ -10,15 +10,12 @@ from time import perf_counter
 # Import Prometheus monitoring functions
 from prometheus_client import Counter, Histogram, generate_latest, CONTENT_TYPE_LATEST
 
-
-
 #Create web application, display HTML Template, receive customer information entered
 #g and Response added for Monitoring
 from flask import Flask, render_template, request, g, Response 
 app = Flask(__name__)
-#Enable CSRF Portection and retrieve secret key from env variable not source code
+# Retrieve secret key from env variable not source code
 app.config["SECRET_KEY"] = os.environ["BUTTERS_VEG_SECRET_KEY"]
-csrf = CSRFProtect(app)
 
 # Prevent simultaneous stock updates
 StockLock = Lock()
@@ -126,7 +123,6 @@ def SellVeg(SVeg, SQuantity):
             return f"Thank you. Stock quantity for {SVeg} has been updated to {vegetable[SVeg]}.\nPlease call us to arrange collection."
 
 
-
 # Display website and process customer transactions
 @app.route("/", methods=["GET", "POST"])
 def Home():
@@ -185,12 +181,13 @@ RequestDuration = Histogram(
     "HTTP request duration in seconds"
 )
 
-
 # Record the start time before Flask processes each request
 @app.before_request
 def StartRequestTimer():
     g.RequestStart = perf_counter()
 
+# Enable CSRF protection after initialising the request timer
+csrf = CSRFProtect(app)
 
 # Record monitoring metrics after Flask processes each request
 @app.after_request
@@ -202,12 +199,12 @@ def RecordRequestMetrics(response):
         # Increment the request counter by HTTP method and status
         RequestCount.labels(request.method, str(response.status_code)).inc()
 
-        # Calculate and record the time taken to process the request
-        RequestDuration.observe(perf_counter() - g.RequestStart)
+        # Only record duration if the request timer was initialised
+        if hasattr(g, "RequestStart"):
+            RequestDuration.observe(perf_counter() - g.RequestStart)
 
     # Return the original response to the customer
     return response
-
 
 # Create an endpoint for Prometheus to collect application metrics
 @app.route("/metrics")
