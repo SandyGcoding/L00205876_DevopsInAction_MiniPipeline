@@ -20,9 +20,38 @@ spec:
         app: butters-veg
 
     spec:
+      initContainers:
+        - name: initialise-stock
+          image: sandygcoding/butters-veg:dc5fed4e9a72a306b6ee090f8463c6d9b3c7180f
+
+          securityContext:
+            runAsUser: 0
+
+          command:
+            - /bin/sh
+            - -c
+            - |
+              set -e
+              if [ ! -f /data/Veg.xlsx ]; then
+                cp /app/Veg.xlsx /data/Veg.xlsx
+              fi
+              chown appuser:appuser /data /data/Veg.xlsx
+
+          volumeMounts:
+            - name: stock-storage
+              mountPath: /data
+
       containers:
         - name: butters-veg
           image: sandygcoding/butters-veg:dc5fed4e9a72a306b6ee090f8463c6d9b3c7180f
+
+          command:
+            - /bin/sh
+            - -c
+            - |
+              set -e
+              ln -sf /data/Veg.xlsx /app/Veg.xlsx
+              exec gunicorn --bind 0.0.0.0:5000 --workers 1 --threads 4 --access-logfile - ButtersVegApp:app
 
           ports:
             - containerPort: 5000
@@ -33,3 +62,12 @@ spec:
                 secretKeyRef:
                   name: butters-veg-secret
                   key: BUTTERS_VEG_SECRET_KEY
+
+          volumeMounts:
+            - name: stock-storage
+              mountPath: /data
+
+      volumes:
+        - name: stock-storage
+          persistentVolumeClaim:
+            claimName: butters-veg-storage
