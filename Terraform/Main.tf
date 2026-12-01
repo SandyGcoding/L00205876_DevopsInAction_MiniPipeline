@@ -64,7 +64,7 @@ resource "kubernetes_deployment_v1" "ButtersVeg" {
           security_context {
             run_as_user = 0
             # Prevent privilege escalation within the initialisation container
-             allow_privilege_escalation = false
+            allow_privilege_escalation = false
           }
 
           command = [
