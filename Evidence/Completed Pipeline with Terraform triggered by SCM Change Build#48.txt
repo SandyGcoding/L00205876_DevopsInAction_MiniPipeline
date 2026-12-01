@@ -1,0 +1,1147 @@
+Started by an SCM change
+Obtained JenkinsFile from git https://github.com/SandyGcoding/L00205876_DevopsInAction_MiniPipeline
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Sandy in C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Get veg code from GitHub)
+[Pipeline] checkout
+The recommended git tool is: git.exe
+using credential JenkinsGitHub
+Fetching changes from the remote Git repository
+ > git.exe rev-parse --resolve-git-dir C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline\.git # timeout=10
+ > git.exe config remote.origin.url https://github.com/SandyGcoding/L00205876_DevopsInAction_MiniPipeline # timeout=10
+Fetching upstream changes from https://github.com/SandyGcoding/L00205876_DevopsInAction_MiniPipeline
+ > git.exe --version # timeout=10
+ > git --version # 'git version 2.56.1.windows.1'
+using GIT_ASKPASS to set credentials Link to my CA Repo
+ > git.exe fetch --tags --force --progress -- https://github.com/SandyGcoding/L00205876_DevopsInAction_MiniPipeline +refs/heads/*:refs/remotes/origin/* # timeout=10
+Checking out Revision 723f8b5e7aff94b8b71f6871397aa24e09515188 (refs/remotes/origin/main)
+ > git.exe rev-parse "refs/remotes/origin/main^{commit}" # timeout=10
+ > git.exe config core.sparsecheckout # timeout=10
+ > git.exe checkout -f 723f8b5e7aff94b8b71f6871397aa24e09515188 # timeout=10
+Commit message: "Merge pull request #20 from SandyGcoding/Terraform"
+ > git.exe rev-list --no-walk 1ebe7d8f96535c00b701378ee20954e4b473b899 # timeout=10
+[Pipeline] echo
+Checked out veg at Git commit 723f8b5e7aff94b8b71f6871397aa24e09515188
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build)
+[Pipeline] echo
+Verifying Python version
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline>py -3.13 --version 
+Python 3.13.17
+[Pipeline] echo
+Creating Python 3.13 virtual environment
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline>py -3.13 -m venv .venv313 
+[Pipeline] echo
+Installing application and testing dependencies
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline>.venv313\Scripts\python.exe -m pip install -r Build\requirements.txt 
+Requirement already satisfied: Flask==3.1.3 in .\.venv313\Lib\site-packages (from -r Build\requirements.txt (line 1)) (3.1.3)
+Requirement already satisfied: openpyxl==3.1.5 in .\.venv313\Lib\site-packages (from -r Build\requirements.txt (line 2)) (3.1.5)
+Requirement already satisfied: pytest==9.2.0 in .\.venv313\Lib\site-packages (from -r Build\requirements.txt (line 3)) (9.2.0)
+Requirement already satisfied: pytest-cov==7.1.0 in .\.venv313\Lib\site-packages (from -r Build\requirements.txt (line 4)) (7.1.0)
+Requirement already satisfied: Flask-WTF==1.2.2 in .\.venv313\Lib\site-packages (from -r Build\requirements.txt (line 5)) (1.2.2)
+Requirement already satisfied: prometheus-client==0.25.0 in .\.venv313\Lib\site-packages (from -r Build\requirements.txt (line 6)) (0.25.0)
+Requirement already satisfied: blinker>=1.9.0 in .\.venv313\Lib\site-packages (from Flask==3.1.3->-r Build\requirements.txt (line 1)) (1.9.0)
+Requirement already satisfied: click>=8.1.3 in .\.venv313\Lib\site-packages (from Flask==3.1.3->-r Build\requirements.txt (line 1)) (8.5.1)
+Requirement already satisfied: itsdangerous>=2.2.0 in .\.venv313\Lib\site-packages (from Flask==3.1.3->-r Build\requirements.txt (line 1)) (2.2.0)
+Requirement already satisfied: jinja2>=3.1.2 in .\.venv313\Lib\site-packages (from Flask==3.1.3->-r Build\requirements.txt (line 1)) (3.1.6)
+Requirement already satisfied: markupsafe>=2.1.1 in .\.venv313\Lib\site-packages (from Flask==3.1.3->-r Build\requirements.txt (line 1)) (3.0.4)
+Requirement already satisfied: werkzeug>=3.1.0 in .\.venv313\Lib\site-packages (from Flask==3.1.3->-r Build\requirements.txt (line 1)) (3.1.9)
+Requirement already satisfied: et-xmlfile in .\.venv313\Lib\site-packages (from openpyxl==3.1.5->-r Build\requirements.txt (line 2)) (2.0.0)
+Requirement already satisfied: colorama>=0.4 in .\.venv313\Lib\site-packages (from pytest==9.2.0->-r Build\requirements.txt (line 3)) (0.4.6)
+Requirement already satisfied: iniconfig>=2 in .\.venv313\Lib\site-packages (from pytest==9.2.0->-r Build\requirements.txt (line 3)) (2.3.1)
+Requirement already satisfied: packaging>=24 in .\.venv313\Lib\site-packages (from pytest==9.2.0->-r Build\requirements.txt (line 3)) (26.4)
+Requirement already satisfied: pluggy<2,>=1.6 in .\.venv313\Lib\site-packages (from pytest==9.2.0->-r Build\requirements.txt (line 3)) (1.7.0)
+Requirement already satisfied: pygments>=2.15 in .\.venv313\Lib\site-packages (from pytest==9.2.0->-r Build\requirements.txt (line 3)) (2.21.0)
+Requirement already satisfied: coverage>=7.10.6 in .\.venv313\Lib\site-packages (from coverage[toml]>=7.10.6->pytest-cov==7.1.0->-r Build\requirements.txt (line 4)) (7.17.5)
+Requirement already satisfied: wtforms in .\.venv313\Lib\site-packages (from Flask-WTF==1.2.2->-r Build\requirements.txt (line 5)) (3.3.2)
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline\.venv313\Scripts\python.exe -m pip install --upgrade pip
+[Pipeline] echo
+Checking Python syntax
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline>.venv313\Scripts\python.exe -m compileall Code Tests 
+Listing 'Code'...
+Listing 'Code\\static'...
+Listing 'Code\\templates'...
+Listing 'Tests'...
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Automated Testing)
+[Pipeline] echo
+Executing automated Python tests
+[Pipeline] withCredentials
+Masking supported pattern matches of %BUTTERS_VEG_SECRET_KEY%
+[Pipeline] {
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline>.venv313\Scripts\python.exe -m pytest Tests -v --junitxml=TestResults.xml --cov=Code.ButtersVegApp --cov-report=term-missing --cov-report=xml:coverage.xml --cov-report=html 
+============================= test session starts =============================
+platform win32 -- Python 3.13.17, pytest-9.2.0, pluggy-1.7.0 -- C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline\.venv313\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline
+plugins: platformdirs-4.14.8, cov-7.1.0
+collecting ... collected 37 items
+
+Tests/test_Code_ButtersVegApp.py::test_LoadStock PASSED                  [  2%]
+Tests/test_Code_ButtersVegApp.py::test_BuyVeg PASSED                     [  5%]
+Tests/test_Code_ButtersVegApp.py::test_BuyAllStock PASSED                [  8%]
+Tests/test_Code_ButtersVegApp.py::test_InsufficientStock PASSED          [ 10%]
+Tests/test_Code_ButtersVegApp.py::test_UnlistedVegetable PASSED          [ 13%]
+Tests/test_Code_ButtersVegApp.py::test_InvalidBuyQuantity[0] PASSED      [ 16%]
+Tests/test_Code_ButtersVegApp.py::test_InvalidBuyQuantity[-5] PASSED     [ 18%]
+Tests/test_Code_ButtersVegApp.py::test_InvalidBuyQuantity[2.5] PASSED    [ 21%]
+Tests/test_Code_ButtersVegApp.py::test_InvalidBuyQuantity[five] PASSED   [ 24%]
+Tests/test_Code_ButtersVegApp.py::test_SellExistingVeg PASSED            [ 27%]
+Tests/test_Code_ButtersVegApp.py::test_SellNewVeg PASSED                 [ 29%]
+Tests/test_Code_ButtersVegApp.py::test_VegetableNameFormatting PASSED    [ 32%]
+Tests/test_Code_ButtersVegApp.py::test_InvalidVegetableName[] PASSED     [ 35%]
+Tests/test_Code_ButtersVegApp.py::test_InvalidVegetableName[123] PASSED  [ 37%]
+Tests/test_Code_ButtersVegApp.py::test_InvalidVegetableName[Potato!] PASSED [ 40%]
+Tests/test_Code_ButtersVegApp.py::test_InvalidVegetableName[   ] PASSED  [ 43%]
+Tests/test_Code_ButtersVegApp.py::test_InvalidSellQuantity[0] PASSED     [ 45%]
+Tests/test_Code_ButtersVegApp.py::test_InvalidSellQuantity[-5] PASSED    [ 48%]
+Tests/test_Code_ButtersVegApp.py::test_InvalidSellQuantity[2.5] PASSED   [ 51%]
+Tests/test_Code_ButtersVegApp.py::test_InvalidSellQuantity[five] PASSED  [ 54%]
+Tests/test_Code_ButtersVegApp.py::test_ConcurrentPurchases PASSED        [ 56%]
+Tests/test_Code_ButtersVegApp.py::test_WebsiteHome PASSED                [ 59%]
+Tests/test_Code_ButtersVegApp.py::test_WebsiteBuyVeg PASSED              [ 62%]
+Tests/test_Code_ButtersVegApp.py::test_WebsiteInsufficientStock PASSED   [ 64%]
+Tests/test_Code_ButtersVegApp.py::test_WebsiteSellVeg PASSED             [ 67%]
+Tests/test_Code_ButtersVegApp.py::test_WebsiteAddNewVeg PASSED           [ 70%]
+Tests/test_Code_ButtersVegApp.py::test_WebsiteAddExistingVeg PASSED      [ 72%]
+Tests/test_Code_ButtersVegApp.py::test_WebsiteInvalidQuantity PASSED     [ 75%]
+Tests/test_Code_ButtersVegApp.py::test_WebsiteInvalidAction PASSED       [ 78%]
+Tests/test_Code_ButtersVegApp.py::test_WebsiteConcurrentPurchases PASSED [ 81%]
+Tests/test_Code_ButtersVegApp.py::test_CSRFMissingToken PASSED           [ 83%]
+Tests/test_Code_ButtersVegApp.py::test_CSRFInvalidToken PASSED           [ 86%]
+Tests/test_Code_ButtersVegApp.py::test_CSRFValidToken PASSED             [ 89%]
+Tests/test_Monitor_ButtersVegApp.py::test_MetricsEndpoint PASSED         [ 91%]
+Tests/test_Monitor_ButtersVegApp.py::test_RequestCounter PASSED          [ 94%]
+Tests/test_Monitor_ButtersVegApp.py::test_RequestDuration PASSED         [ 97%]
+Tests/test_Monitor_ButtersVegApp.py::test_MetricsExcludedFromRequestCount PASSED [100%]
+
+- generated xml file: C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline\TestResults.xml -
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.13.17-final-0 _______________
+
+Name                    Stmts   Miss  Cover   Missing
+-----------------------------------------------------
+Code\ButtersVegApp.py     104      1    99%   218
+-----------------------------------------------------
+TOTAL                     104      1    99%
+Coverage HTML written to dir htmlcov
+Coverage XML written to file coverage.xml
+============================= 37 passed in 9.55s ==============================
+[Pipeline] junit
+Recording test results
+[Checks API] No suitable checks publisher found.
+[Pipeline] archiveArtifacts
+Archiving artifacts
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Static Analysis - SonarQube)
+[Pipeline] tool
+[Pipeline] withSonarQubeEnv
+Injecting SonarQube environment variables using the configuration: SonarQube
+[Pipeline] {
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline>"C:\Program Files\Jenkins\tools\hudson.plugins.sonar.SonarRunnerInstallation\SonarScanner\bin\sonar-scanner.bat"
+19:53:47.481 INFO  Scanner configuration file: C:\Program Files\Jenkins\tools\hudson.plugins.sonar.SonarRunnerInstallation\SonarScanner\bin\..\conf\sonar-scanner.properties
+19:53:47.496 INFO  Project root configuration file: C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline\sonar-project.properties
+19:53:47.554 INFO  SonarScanner CLI 8.5.0.16571
+19:53:47.576 INFO  Windows 11 10.0 amd64
+19:53:55.169 INFO  Communicating with SonarQube Community Build 26.11.0.134175
+19:53:55.171 INFO  JRE provisioning: os[windows], arch[amd64]
+19:53:57.442 INFO  Starting SonarScanner Engine...
+19:53:57.447 INFO  Java 21.0.13 Eclipse Adoptium (64-bit)
+19:54:07.794 INFO  Load global settings
+19:54:08.328 INFO  Load global settings (done) | time=535ms
+19:54:08.340 INFO  Server id: 147B411E-AaIEb_VeW2K2WRjX8H8p
+19:54:08.355 INFO  Found an active CI vendor: 'Jenkins'
+19:54:09.413 INFO  Loading required plugins
+19:54:09.418 INFO  Load plugins index
+19:54:09.513 INFO  Load plugins index (done) | time=89ms
+19:54:09.514 INFO  Load/download plugins
+19:54:09.553 INFO  Load/download plugins (done) | time=37ms
+19:54:11.149 INFO  Load project settings for component key: 'ButtersVeg'
+19:54:11.478 INFO  Load project settings for component key: 'ButtersVeg' (done) | time=327ms
+19:54:11.542 INFO  Process project properties
+19:54:11.655 INFO  Process project properties (done) | time=112ms
+19:54:11.747 INFO  Project key: ButtersVeg
+19:54:11.748 INFO  Base dir: C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline
+19:54:11.750 INFO  Working dir: C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline\.scannerwork
+19:54:13.206 INFO  Load quality profiles
+19:54:13.756 INFO  Load quality profiles (done) | time=550ms
+19:54:13.905 INFO  Load active rules
+19:54:15.245 INFO  Load active rules (done) | time=1337ms
+19:54:15.277 INFO  Load analysis cache
+19:54:15.498 INFO  Load analysis cache (7.9 kB) | time=220ms
+19:54:17.266 INFO  Preprocessing files...
+19:54:18.330 INFO  2 languages detected in 7 preprocessed files (done) | time=1059ms
+19:54:18.331 INFO  1 file ignored because of inclusion/exclusion patterns
+19:54:18.332 INFO  10 files ignored because of scm ignore settings
+19:54:18.339 INFO  Loading plugins for detected languages
+19:54:18.341 INFO  Load/download plugins
+19:54:18.563 INFO  Load/download plugins (done) | time=221ms
+19:54:20.480 INFO  Load project repositories
+19:54:21.311 INFO  Load project repositories (done) | time=834ms
+19:54:21.537 INFO  Indexing files...
+19:54:21.539 INFO  Project configuration:
+19:54:21.558 INFO    Excluded sources: Code/Veg.py
+19:54:21.657 INFO  7 files indexed (done) | time=116ms
+19:54:21.663 INFO  Quality profile for py: Sonar way core
+19:54:21.664 INFO  Quality profile for web: Sonar way core
+19:54:21.675 INFO  ------------- Run sensors on module ButtersVeg
+19:54:22.075 INFO  Load metrics repository
+19:54:22.320 INFO  Load metrics repository (done) | time=244ms
+19:54:26.816 INFO  Reflections took 658 ms to scan 1 urls, producing 30 keys and 313 values
+19:54:27.661 INFO  Sensor IaC YAML File Type Classification Sensor [iac]
+19:54:27.673 INFO  Sensor IaC YAML File Type Classification Sensor [iac] (done) | time=11ms
+19:54:27.674 INFO  Sensor IaC hadolint report Sensor [iac]
+19:54:27.677 INFO  Sensor IaC hadolint report Sensor [iac] (done) | time=2ms
+19:54:27.678 INFO  Sensor Java Config Sensor [iac]
+19:54:27.690 INFO  There are no files to be analyzed for the Java language
+19:54:27.691 INFO  Sensor Java Config Sensor [iac] (done) | time=12ms
+19:54:27.691 INFO  Sensor IaC Docker Sensor [iac]
+19:54:27.698 INFO  There are no files to be analyzed for the Docker language
+19:54:27.699 INFO  Sensor IaC Docker Sensor [iac] (done) | time=9ms
+19:54:27.700 INFO  Sensor Python Sensor [python]
+19:54:35.029 INFO  Starting global symbols computation
+19:54:35.036 INFO  3 source files to be analyzed
+19:54:37.347 INFO  3/3 source files have been analyzed
+19:54:37.625 INFO  Finished step global symbols computation in 2319ms
+19:54:37.817 INFO  Starting rules execution
+19:54:37.824 INFO  3 source files to be analyzed
+19:54:47.893 INFO  2/3 files analyzed, current file: ButtersVegApp.py
+19:54:52.777 INFO  3/3 source files have been analyzed
+19:54:52.778 INFO  Finished step rules execution in 14952ms
+19:54:52.779 INFO  The Python analyzer was able to leverage cached data from previous analyses for 0 out of 3 files. These files were not parsed.
+19:54:52.797 INFO  Sensor Python Sensor [python] (done) | time=25098ms
+19:54:52.797 INFO  Sensor Cobertura Sensor for Python coverage [python]
+19:54:57.196 INFO  Python test coverage
+19:54:57.246 INFO  Parsing report 'C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline\coverage.xml'
+19:54:57.543 INFO  Sensor Cobertura Sensor for Python coverage [python] (done) | time=4746ms
+19:54:57.544 INFO  Sensor PythonXUnitSensor [python]
+19:54:59.571 INFO  Sensor PythonXUnitSensor [python] (done) | time=2025ms
+19:54:59.573 INFO  Sensor Python Dependency Sensor [python]
+19:54:59.686 INFO  Sensor Python Dependency Sensor [python] (done) | time=113ms
+19:54:59.687 INFO  Sensor HTML [web]
+19:55:00.595 INFO  Sensor HTML [web] (done) | time=908ms
+19:55:00.596 INFO  Sensor TextAndSecretsSensor [text]
+19:55:00.816 INFO  Available processors: 8
+19:55:00.820 INFO  Using 8 threads for analysis.
+19:55:02.614 INFO  Start fetching files for the text and secrets analysis
+19:55:03.445 INFO  Using Git CLI to retrieve dirty files
+19:55:04.108 INFO  Retrieving language associated files and files included via "sonar.text.inclusions" that are tracked by git
+19:55:04.110 INFO  Starting the text and secrets analysis
+19:55:04.116 INFO  4 source files to be analyzed for the text and secrets analysis
+19:55:04.149 INFO  4/4 source files have been analyzed for the text and secrets analysis
+19:55:04.158 INFO  Sensor TextAndSecretsSensor [text] (done) | time=3563ms
+19:55:04.175 INFO  ------------- Run sensors on project
+19:55:05.259 INFO  Sensor JavaScript/TypeScript/CSS analysis [javascript]
+19:55:12.140 INFO  Detected os: Windows 11 arch: amd64 alpine: false. Platform: WIN_X64
+19:55:12.145 INFO  Deploy location C:\Users\dgmag\.sonar\js\node-runtime, tagetRuntime: C:\Users\dgmag\.sonar\js\node-runtime\node.exe,  version: C:\Users\dgmag\.sonar\js\node-runtime\version.txt
+19:55:13.358 INFO  Using embedded Node.js runtime.
+19:55:13.364 INFO  Using Node.js executable: 'C:\Users\dgmag\.sonar\js\node-runtime\node.exe'.
+19:55:28.325 INFO  Memory configuration: OS (7785 MB), Node.js (2240 MB).
+19:55:28.442 INFO  gRPC analyze-project server listening on 127.0.0.1:64661
+19:55:30.714 INFO  Plugin version: [14.3.0.46350]
+19:55:49.394 INFO  Found 0 tsconfig.json file(s): []
+19:55:49.405 INFO  1 source file to be analyzed
+19:55:49.406 INFO  1/1 source file has been analyzed
+19:55:49.608 WARN  Failed to parse file [Code/templates/ButtersVeg.html] at line 293: Unexpected token (293:35)
+19:55:49.722 INFO  Hit the cache for 0 out of 1
+19:55:49.728 INFO  Miss the cache for 1 out of 1: ANALYSIS_MODE_INELIGIBLE [1/1]
+19:55:49.729 INFO  Sensor JavaScript/TypeScript/CSS analysis [javascript] (done) | time=44470ms
+19:55:49.730 INFO  Sensor IaC Project Sensor [iac]
+19:55:49.746 INFO  Sensor IaC Project Sensor [iac] (done) | time=15ms
+19:55:49.746 INFO  Sensor Zero Coverage Sensor
+19:55:49.757 INFO  Sensor Zero Coverage Sensor (done) | time=10ms
+19:55:49.757 INFO  ------------- Gather SCA dependencies on project
+19:55:49.861 INFO  Dependency analysis skipped
+19:55:50.008 INFO  CPD Executor Calculating CPD for 2 files
+19:55:50.053 INFO  CPD Executor CPD calculation finished (done) | time=43ms
+19:55:50.149 INFO  SCM revision ID '723f8b5e7aff94b8b71f6871397aa24e09515188'
+19:55:51.030 INFO  Analysis report generated in 889ms, dir size=202.7 kB
+19:55:52.946 INFO  Analysis report compressed in 1916ms, zip size=44.2 kB
+19:55:54.366 INFO  Analysis report uploaded in 1420ms
+19:55:54.378 INFO  ------------- Check Quality Gate status
+19:55:54.379 INFO  Waiting for the analysis report to be processed (max 300s)
+19:56:15.713 INFO  QUALITY GATE STATUS: PASSED - View details on http://localhost:9000/dashboard?id=ButtersVeg
+19:56:18.375 INFO  Analysis total time: 2:20.563 min
+19:56:18.692 INFO  SonarScanner Engine completed successfully
+19:56:19.097 INFO  EXECUTION SUCCESS
+19:56:19.270 INFO  Total time: 2:31.710s
+[Pipeline] }
+[Pipeline] // withSonarQubeEnv
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Vulnerability Scanning - pip-audit)
+[Pipeline] echo
+Installing Python vulnerability scanner
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline>.venv313\Scripts\python.exe -m pip install pip-audit==2.10.1 
+Requirement already satisfied: pip-audit==2.10.1 in .\.venv313\Lib\site-packages (2.10.1)
+Requirement already satisfied: CacheControl>=0.13.0 in .\.venv313\Lib\site-packages (from CacheControl[filecache]>=0.13.0->pip-audit==2.10.1) (0.15.0)
+Requirement already satisfied: cyclonedx-python-lib<12,>=5 in .\.venv313\Lib\site-packages (from pip-audit==2.10.1) (11.13.0)
+Requirement already satisfied: packaging>=23.0.0 in .\.venv313\Lib\site-packages (from pip-audit==2.10.1) (26.4)
+Requirement already satisfied: pip-api>=0.0.28 in .\.venv313\Lib\site-packages (from pip-audit==2.10.1) (0.0.35)
+Requirement already satisfied: pip-requirements-parser>=32.0.0 in .\.venv313\Lib\site-packages (from pip-audit==2.10.1) (32.0.1)
+Requirement already satisfied: requests>=2.31.0 in .\.venv313\Lib\site-packages (from pip-audit==2.10.1) (2.34.2)
+Requirement already satisfied: rich>=12.4 in .\.venv313\Lib\site-packages (from pip-audit==2.10.1) (15.0.0)
+Requirement already satisfied: tomli>=2.2.1 in .\.venv313\Lib\site-packages (from pip-audit==2.10.1) (2.5.0)
+Requirement already satisfied: tomli-w>=1.2.0 in .\.venv313\Lib\site-packages (from pip-audit==2.10.1) (1.2.0)
+Requirement already satisfied: platformdirs>=4.2.0 in .\.venv313\Lib\site-packages (from pip-audit==2.10.1) (4.14.8)
+Requirement already satisfied: license-expression<31,>=30 in .\.venv313\Lib\site-packages (from cyclonedx-python-lib<12,>=5->pip-audit==2.10.1) (30.4.4)
+Requirement already satisfied: packageurl-python<2,>=0.11 in .\.venv313\Lib\site-packages (from cyclonedx-python-lib<12,>=5->pip-audit==2.10.1) (0.17.6)
+Requirement already satisfied: py-serializable<3,>=2.1.0 in .\.venv313\Lib\site-packages (from cyclonedx-python-lib<12,>=5->pip-audit==2.10.1) (2.2.0)
+Requirement already satisfied: sortedcontainers<3,>=2.4.0 in .\.venv313\Lib\site-packages (from cyclonedx-python-lib<12,>=5->pip-audit==2.10.1) (2.4.0)
+Requirement already satisfied: boolean.py>=4.0 in .\.venv313\Lib\site-packages (from license-expression<31,>=30->cyclonedx-python-lib<12,>=5->pip-audit==2.10.1) (5.0)
+Requirement already satisfied: defusedxml<0.8.0,>=0.7.1 in .\.venv313\Lib\site-packages (from py-serializable<3,>=2.1.0->cyclonedx-python-lib<12,>=5->pip-audit==2.10.1) (0.7.1)
+Requirement already satisfied: msgpack<2.0.0,>=0.5.2 in .\.venv313\Lib\site-packages (from CacheControl>=0.13.0->CacheControl[filecache]>=0.13.0->pip-audit==2.10.1) (1.2.4)
+Requirement already satisfied: filelock>=3.8.0 in .\.venv313\Lib\site-packages (from CacheControl[filecache]>=0.13.0->pip-audit==2.10.1) (4.3.1)
+Requirement already satisfied: pip in .\.venv313\Lib\site-packages (from pip-api>=0.0.28->pip-audit==2.10.1) (26.2.2)
+Requirement already satisfied: pyparsing in .\.venv313\Lib\site-packages (from pip-requirements-parser>=32.0.0->pip-audit==2.10.1) (3.3.3)
+Requirement already satisfied: charset_normalizer<4,>=2 in .\.venv313\Lib\site-packages (from requests>=2.31.0->pip-audit==2.10.1) (3.5.3)
+Requirement already satisfied: idna<4,>=2.5 in .\.venv313\Lib\site-packages (from requests>=2.31.0->pip-audit==2.10.1) (3.20)
+Requirement already satisfied: urllib3<3,>=1.26 in .\.venv313\Lib\site-packages (from requests>=2.31.0->pip-audit==2.10.1) (2.8.0)
+Requirement already satisfied: certifi>=2023.5.7 in .\.venv313\Lib\site-packages (from requests>=2.31.0->pip-audit==2.10.1) (2026.11.20)
+Requirement already satisfied: markdown-it-py>=2.2.0 in .\.venv313\Lib\site-packages (from rich>=12.4->pip-audit==2.10.1) (4.3.0)
+Requirement already satisfied: pygments<3.0.0,>=2.13.0 in .\.venv313\Lib\site-packages (from rich>=12.4->pip-audit==2.10.1) (2.21.0)
+Requirement already satisfied: mdurl~=0.1 in .\.venv313\Lib\site-packages (from markdown-it-py>=2.2.0->rich>=12.4->pip-audit==2.10.1) (0.1.2)
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline\.venv313\Scripts\python.exe -m pip install --upgrade pip
+[Pipeline] echo
+Scanning Python dependencies for known vulnerabilities
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline>.venv313\Scripts\python.exe -m pip_audit --local 
+No known vulnerabilities found
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Docker Build)
+[Pipeline] echo
+Checking Docker availability
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline>docker version 
+Client:
+ Version:           29.9.3
+ API version:       1.56
+ Go version:        go1.26.10
+ Git commit:        5457199
+ Built:             Tue Nov  3 21:46:10 2026
+ OS/Arch:           windows/amd64
+ Context:           desktop-linux
+
+Server: Docker Desktop 4.100.1 (247138)
+ Engine:
+  Version:          29.9.3
+  API version:      1.56 (minimum version 1.40)
+  Go version:       go1.26.10
+  Git commit:       70efc0e
+  Built:            Tue Nov  3 21:41:42 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.4.2
+  GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc:
+  Version:          1.5.3
+  GitCommit:        v1.5.3-0-g46365c62
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+[Pipeline] bat
+[Pipeline] echo
+Building Docker image butters-veg:723f8b5e7aff94b8b71f6871397aa24e09515188
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline>docker build --pull --no-cache -f Release/DockerFile -t butters-veg:723f8b5e7aff94b8b71f6871397aa24e09515188 . 
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from DockerFile
+#1 transferring dockerfile:
+#1 transferring dockerfile: 1.42kB 0.1s done
+#1 DONE 0.3s
+
+#2 [internal] load metadata for docker.io/library/python:3.13-alpine
+#2 DONE 2.5s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 233B 0.1s
+#3 transferring context: 237B 0.1s done
+#3 DONE 0.2s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [builder 1/5] FROM docker.io/library/python:3.13-alpine@sha256:9ef1a599f863231c3d91e941389bfdc4a2d6070557243d54df1a4e57015b960e
+#5 resolve docker.io/library/python:3.13-alpine@sha256:9ef1a599f863231c3d91e941389bfdc4a2d6070557243d54df1a4e57015b960e
+#5 resolve docker.io/library/python:3.13-alpine@sha256:9ef1a599f863231c3d91e941389bfdc4a2d6070557243d54df1a4e57015b960e 0.2s done
+#5 CACHED
+
+#6 [builder 2/5] WORKDIR /Build
+#6 CACHED
+
+#4 [internal] load build context
+#4 transferring context: 379B 0.0s done
+#4 DONE 0.1s
+
+#7 [stage-1  2/13] RUN apk upgrade --no-cache
+#7 ...
+
+#8 [builder 3/5] RUN python -m pip install --no-cache-dir --upgrade pip
+#8 ...
+
+#7 [stage-1  2/13] RUN apk upgrade --no-cache
+#7 41.52 Preupgrading:
+#7 41.52 (1/2) Upgrading libapk (3.0.9-r0 -> 3.0.11-r0)
+#7 42.10 (2/2) Upgrading apk-tools (3.0.9-r0 -> 3.0.11-r0)
+#7 42.22 Executing busybox-1.37.0-r31.trigger
+#7 42.84 Continuing with the main upgrade transaction:
+#7 47.73 (1/7) Upgrading libcrypto3 (3.5.9-r0 -> 3.5.10-r0)
+#7 48.14 (2/7) Upgrading libffi (3.5.2-r1 -> 3.8.2-r0)
+#7 48.18 (3/7) Upgrading libssl3 (3.5.9-r0 -> 3.5.10-r0)
+#7 48.28 (4/7) Upgrading zlib (1.3.2-r1 -> 1.4-r0)
+#7 48.32 (5/7) Upgrading busybox (1.37.0-r31 -> 1.37.0-r32)
+#7 48.47   Executing busybox-1.37.0-r32.post-upgrade
+#7 48.70 (6/7) Upgrading ssl_client (1.37.0-r31 -> 1.37.0-r32)
+#7 48.73 (7/7) Upgrading busybox-binsh (1.37.0-r31 -> 1.37.0-r32)
+#7 48.75 Executing busybox-1.37.0-r32.trigger
+#7 48.78 Executing ca-certificates-20261020-r0.trigger
+#7 49.21 OK: 11.4 MiB in 29 packages
+#7 DONE 49.7s
+
+#8 [builder 3/5] RUN python -m pip install --no-cache-dir --upgrade pip
+#8 ...
+
+#9 [stage-1  3/13] RUN python -m pip install --no-cache-dir --upgrade pip
+#9 ...
+
+#8 [builder 3/5] RUN python -m pip install --no-cache-dir --upgrade pip
+#8 55.91 Requirement already satisfied: pip in /usr/local/lib/python3.13/site-packages (26.2.2)
+#8 56.26 Collecting pip
+#8 56.50   Downloading pip-26.3-py3-none-any.whl.metadata (4.6 kB)
+#8 56.57 Downloading pip-26.3-py3-none-any.whl (2.0 MB)
+#8 57.11    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 3.8 MB/s  0:00:00
+#8 58.02 Installing collected packages: pip
+#8 58.03   Attempting uninstall: pip
+#8 58.04     Found existing installation: pip 26.2.2
+#8 58.96     Uninstalling pip-26.2.2:
+#8 66.13       Successfully uninstalled pip-26.2.2
+#8 ...
+
+#9 [stage-1  3/13] RUN python -m pip install --no-cache-dir --upgrade pip
+#9 18.19 Requirement already satisfied: pip in ./usr/local/lib/python3.13/site-packages (26.2.2)
+#9 18.56 Collecting pip
+#9 18.75   Downloading pip-26.3-py3-none-any.whl.metadata (4.6 kB)
+#9 18.80 Downloading pip-26.3-py3-none-any.whl (2.0 MB)
+#9 19.44    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 3.2 MB/s  0:00:00
+#9 20.17 Installing collected packages: pip
+#9 20.18   Attempting uninstall: pip
+#9 20.19     Found existing installation: pip 26.2.2
+#9 20.65     Uninstalling pip-26.2.2:
+#9 22.82       Successfully uninstalled pip-26.2.2
+#9 ...
+
+#8 [builder 3/5] RUN python -m pip install --no-cache-dir --upgrade pip
+#8 74.44 Successfully installed pip-26.3
+#8 74.44 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#8 DONE 75.6s
+
+#9 [stage-1  3/13] RUN python -m pip install --no-cache-dir --upgrade pip
+#9 ...
+
+#10 [builder 4/5] COPY Release/requirements.txt .
+#10 DONE 0.8s
+
+#9 [stage-1  3/13] RUN python -m pip install --no-cache-dir --upgrade pip
+#9 ...
+
+#11 [builder 5/5] RUN python -m pip install --no-cache-dir     --prefix=/install -r requirements.txt
+#11 ...
+
+#9 [stage-1  3/13] RUN python -m pip install --no-cache-dir --upgrade pip
+#9 29.15 Successfully installed pip-26.3
+#9 29.16 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#9 DONE 29.8s
+
+#12 [stage-1  4/13] RUN python -m pip install --no-cache-dir --upgrade "setuptools>=78.1.1"
+#12 ...
+
+#11 [builder 5/5] RUN python -m pip install --no-cache-dir     --prefix=/install -r requirements.txt
+#11 5.674 Collecting Flask==3.1.3 (from -r requirements.txt (line 1))
+#11 5.942   Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+#11 6.803 Collecting openpyxl==3.1.5 (from -r requirements.txt (line 2))
+#11 7.068   Downloading openpyxl-3.1.5-py2.py3-none-any.whl.metadata (2.5 kB)
+#11 7.244 Collecting Flask-WTF==1.2.2 (from -r requirements.txt (line 3))
+#11 7.292   Downloading flask_wtf-1.2.2-py3-none-any.whl.metadata (3.4 kB)
+#11 7.424 Collecting gunicorn==23.0.0 (from -r requirements.txt (line 4))
+#11 7.476   Downloading gunicorn-23.0.0-py3-none-any.whl.metadata (4.4 kB)
+#11 7.595 Collecting prometheus-client==0.25.0 (from -r requirements.txt (line 5))
+#11 7.638   Downloading prometheus_client-0.25.0-py3-none-any.whl.metadata (2.1 kB)
+#11 7.708 Collecting blinker>=1.9.0 (from Flask==3.1.3->-r requirements.txt (line 1))
+#11 7.759   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#11 7.893 Collecting click>=8.1.3 (from Flask==3.1.3->-r requirements.txt (line 1))
+#11 8.233   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#11 8.406 Collecting itsdangerous>=2.2.0 (from Flask==3.1.3->-r requirements.txt (line 1))
+#11 8.536   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#11 8.634 Collecting jinja2>=3.1.2 (from Flask==3.1.3->-r requirements.txt (line 1))
+#11 8.673   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#11 9.250 Collecting markupsafe>=2.1.1 (from Flask==3.1.3->-r requirements.txt (line 1))
+#11 9.301   Downloading markupsafe-3.0.4-cp313-cp313-musllinux_1_2_x86_64.whl.metadata (2.7 kB)
+#11 9.455 Collecting werkzeug>=3.1.0 (from Flask==3.1.3->-r requirements.txt (line 1))
+#11 9.507   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+#11 9.584 Collecting et-xmlfile (from openpyxl==3.1.5->-r requirements.txt (line 2))
+#11 9.627   Downloading et_xmlfile-2.0.0-py3-none-any.whl.metadata (2.7 kB)
+#11 9.725 Collecting wtforms (from Flask-WTF==1.2.2->-r requirements.txt (line 3))
+#11 9.768   Downloading wtforms-3.3.2-py3-none-any.whl.metadata (5.1 kB)
+#11 9.894 Collecting packaging (from gunicorn==23.0.0->-r requirements.txt (line 4))
+#11 9.963   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#11 10.09 Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+#11 10.32 Downloading openpyxl-3.1.5-py2.py3-none-any.whl (250 kB)
+#11 10.60 Downloading flask_wtf-1.2.2-py3-none-any.whl (12 kB)
+#11 10.65 Downloading gunicorn-23.0.0-py3-none-any.whl (85 kB)
+#11 10.76 Downloading prometheus_client-0.25.0-py3-none-any.whl (64 kB)
+#11 10.92 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#11 10.98 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#11 11.13 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#11 11.18 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#11 11.26 Downloading markupsafe-3.0.4-cp313-cp313-musllinux_1_2_x86_64.whl (23 kB)
+#11 11.30 Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+#11 11.44 Downloading et_xmlfile-2.0.0-py3-none-any.whl (18 kB)
+#11 11.48 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#11 11.56 Downloading wtforms-3.3.2-py3-none-any.whl (172 kB)
+#11 ...
+
+#12 [stage-1  4/13] RUN python -m pip install --no-cache-dir --upgrade "setuptools>=78.1.1"
+#12 8.674 Collecting setuptools>=78.1.1
+#12 9.135   Downloading setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
+#12 9.365 Downloading setuptools-84.2.1-py3-none-any.whl (876 kB)
+#12 9.817    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 876.3/876.3 kB 2.4 MB/s  0:00:00
+#12 10.24 Installing collected packages: setuptools
+#12 14.04 Successfully installed setuptools-84.2.1
+#12 14.04 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#12 DONE 15.6s
+
+#11 [builder 5/5] RUN python -m pip install --no-cache-dir     --prefix=/install -r requirements.txt
+#11 13.17 Installing collected packages: prometheus-client, packaging, markupsafe, itsdangerous, et-xmlfile, click, blinker, wtforms, werkzeug, openpyxl, jinja2, gunicorn, Flask, Flask-WTF
+#11 ...
+
+#13 [stage-1  5/13] WORKDIR /app
+#13 DONE 0.7s
+
+#11 [builder 5/5] RUN python -m pip install --no-cache-dir     --prefix=/install -r requirements.txt
+#11 20.73 
+#11 20.73 Successfully installed Flask-3.1.3 Flask-WTF-1.2.2 blinker-1.9.0 click-8.5.1 et-xmlfile-2.0.0 gunicorn-23.0.0 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 openpyxl-3.1.5 packaging-26.4 prometheus-client-0.25.0 werkzeug-3.1.9 wtforms-3.3.2
+#11 20.73 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#11 DONE 21.4s
+
+#14 [stage-1  6/13] COPY --from=builder /install /usr/local
+#14 DONE 1.6s
+
+#15 [stage-1  7/13] RUN python -m pip uninstall -y setuptools pip
+#15 2.349 Found existing installation: setuptools 84.2.1
+#15 2.462 Uninstalling setuptools-84.2.1:
+#15 2.984   Successfully uninstalled setuptools-84.2.1
+#15 3.006 Found existing installation: pip 26.3
+#15 3.123 Uninstalling pip-26.3:
+#15 4.725   Successfully uninstalled pip-26.3
+#15 4.750 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#15 DONE 4.9s
+
+#16 [stage-1  8/13] RUN adduser -D appuser
+#16 DONE 0.8s
+
+#17 [stage-1  9/13] COPY --chown=appuser:appuser Code/ButtersVegApp.py .
+#17 DONE 0.8s
+
+#18 [stage-1 10/13] COPY --chown=appuser:appuser Code/Veg.xlsx .
+#18 DONE 0.9s
+
+#19 [stage-1 11/13] COPY --chown=appuser:appuser Code/templates/ ./templates/
+#19 DONE 0.6s
+
+#20 [stage-1 12/13] COPY --chown=appuser:appuser Code/static/ ./static/
+#20 DONE 0.3s
+
+#21 [stage-1 13/13] RUN chown appuser:appuser /app
+#21 DONE 0.5s
+
+#22 exporting to image
+#22 exporting layers
+#22 exporting layers 3.6s done
+#22 exporting manifest sha256:4898f3bcbe6be10820ee2458d5418b7cedeab069924bbb2c5dcd047b928f575e 0.1s done
+#22 exporting config sha256:b5c242168edcb6db95f2bcdd528981a5511752d495cf3fa658e223eb1bc902a3 0.1s done
+#22 exporting attestation manifest sha256:f58dc550939e13d4818b21e12b7030254841ac6fcd12902abc36bb82d3ae5c7f 0.1s done
+#22 exporting manifest list sha256:05084636100b5f08c53b1090a6ffb78490411fb1bc9526d345432a926f32c512
+#22 exporting manifest list sha256:05084636100b5f08c53b1090a6ffb78490411fb1bc9526d345432a926f32c512 0.1s done
+#22 naming to docker.io/library/butters-veg:723f8b5e7aff94b8b71f6871397aa24e09515188 0.0s done
+#22 unpacking to docker.io/library/butters-veg:723f8b5e7aff94b8b71f6871397aa24e09515188
+#22 unpacking to docker.io/library/butters-veg:723f8b5e7aff94b8b71f6871397aa24e09515188 2.5s done
+#22 DONE 6.6s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/z9pvs4njnulr3821o70kuvmpq
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Container Smoke Test)
+[Pipeline] withCredentials
+Masking supported pattern matches of %BUTTERS_VEG_SECRET_KEY%
+[Pipeline] {
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline>docker run -d --name butters-veg-test-48 -p 127.0.0.1:5001:5000 -e BUTTERS_VEG_SECRET_KEY butters-veg:723f8b5e7aff94b8b71f6871397aa24e09515188 
+cf27b38bf88bafac2c46ac3f0a98578deb1ece70a2a98477c7dbf79191e1cfe0
+[Pipeline] retry
+[Pipeline] {
+[Pipeline] sleep
+Sleeping for 5 sec
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline>curl.exe --fail --silent --show-error http://127.0.0.1:5001/ -o ContainerTest.html 
+[Pipeline] }
+[Pipeline] // retry
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline>findstr /I /C:"Butters Veg" ContainerTest.html 
+    <title>Butters Veg</title>
+        <h2>Butters Veg 🐾</h2>
+    <!-- Butters Veg banner and tagline -->
+             alt="Butters Veg - Your Local Veg Marketplace">
+        Butters Veg | Supporting our local community
+[Pipeline] echo
+Butters Veg container smoke test passed
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline>docker logs butters-veg-test-48 
+[2026-12-01 19:59:14 +0000] [1] [INFO] Starting gunicorn 23.0.0
+[2026-12-01 19:59:14 +0000] [1] [INFO] Listening at: http://0.0.0.0:5000 (1)
+[2026-12-01 19:59:14 +0000] [1] [INFO] Using worker: gthread
+[2026-12-01 19:59:14 +0000] [7] [INFO] Booting worker with pid: 7
+Celery:15
+Potatoes:2
+Onions:7
+Turnips:4
+Carrots:4
+Peas:28
+Beetroots:8
+Green Peppers:0
+Red Peppers:4
+Yellow Peppers:8
+Aubergines:9
+Parsnips:9
+Pumpkin:14
+Radishes:7
+Lettuce:12
+172.17.0.1 - - [01/Dec/2026:19:59:20 +0000] "GET / HTTP/1.1" 200 11969 "-" "curl/8.23.0"
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline>docker rm -f butters-veg-test-48 
+butters-veg-test-48
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Container Security - Trivy)
+[Pipeline] echo
+Scanning Docker image for known vulnerabilities
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline>docker save -o ButtersVegImage.tar butters-veg:723f8b5e7aff94b8b71f6871397aa24e09515188 
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline>docker run --rm -v "C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline:/scan" aquasec/trivy:0.76.2 image --input /scan/ButtersVegImage.tar --severity HIGH,CRITICAL --exit-code 1 
+2026-12-01T19:59:29Z	INFO	[vulndb] Need to update DB
+2026-12-01T19:59:29Z	INFO	[vulndb] Downloading vulnerability DB...
+2026-12-01T19:59:29Z	INFO	[vulndb] Downloading artifact...	repo="mirror.gcr.io/aquasec/trivy-db:2"
+1.92 MiB / 140.42 MiB [>_____________________________________________________________] 1.37% ? p/s ?3.70 MiB / 140.42 MiB [->____________________________________________________________] 2.63% ? p/s ?6.08 MiB / 140.42 MiB [-->___________________________________________________________] 4.33% ? p/s ?8.00 MiB / 140.42 MiB [-->_____________________________________________] 5.70% 10.12 MiB p/s ETA 13s10.32 MiB / 140.42 MiB [--->___________________________________________] 7.35% 10.12 MiB p/s ETA 12s12.14 MiB / 140.42 MiB [---->__________________________________________] 8.65% 10.12 MiB p/s ETA 12s13.82 MiB / 140.42 MiB [---->__________________________________________] 9.84% 10.09 MiB p/s ETA 12s15.75 MiB / 140.42 MiB [----->________________________________________] 11.22% 10.09 MiB p/s ETA 12s17.66 MiB / 140.42 MiB [----->________________________________________] 12.58% 10.09 MiB p/s ETA 12s18.71 MiB / 140.42 MiB [------>________________________________________] 13.32% 9.97 MiB p/s ETA 12s19.86 MiB / 140.42 MiB [------>________________________________________] 14.15% 9.97 MiB p/s ETA 12s21.48 MiB / 140.42 MiB [------->_______________________________________] 15.29% 9.97 MiB p/s ETA 11s23.26 MiB / 140.42 MiB [------->_______________________________________] 16.56% 9.81 MiB p/s ETA 11s24.48 MiB / 140.42 MiB [-------->______________________________________] 17.44% 9.81 MiB p/s ETA 11s25.71 MiB / 140.42 MiB [-------->______________________________________] 18.31% 9.81 MiB p/s ETA 11s27.29 MiB / 140.42 MiB [--------->_____________________________________] 19.44% 9.61 MiB p/s ETA 11s28.86 MiB / 140.42 MiB [--------->_____________________________________] 20.55% 9.61 MiB p/s ETA 11s31.06 MiB / 140.42 MiB [---------->____________________________________] 22.12% 9.61 MiB p/s ETA 11s33.60 MiB / 140.42 MiB [----------->___________________________________] 23.93% 9.67 MiB p/s ETA 11s35.94 MiB / 140.42 MiB [------------>__________________________________] 25.59% 9.67 MiB p/s ETA 10s37.05 MiB / 140.42 MiB [------------>__________________________________] 26.39% 9.67 MiB p/s ETA 10s38.59 MiB / 140.42 MiB [------------>__________________________________] 27.48% 9.58 MiB p/s ETA 10s39.37 MiB / 140.42 MiB [------------->_________________________________] 28.03% 9.58 MiB p/s ETA 10s41.02 MiB / 140.42 MiB [------------->_________________________________] 29.22% 9.58 MiB p/s ETA 10s42.90 MiB / 140.42 MiB [-------------->________________________________] 30.55% 9.43 MiB p/s ETA 10s44.22 MiB / 140.42 MiB [-------------->________________________________] 31.49% 9.43 MiB p/s ETA 10s45.57 MiB / 140.42 MiB [--------------->_______________________________] 32.45% 9.43 MiB p/s ETA 10s46.66 MiB / 140.42 MiB [--------------->_______________________________] 33.23% 9.23 MiB p/s ETA 10s47.86 MiB / 140.42 MiB [---------------->______________________________] 34.08% 9.23 MiB p/s ETA 10s49.33 MiB / 140.42 MiB [---------------->_______________________________] 35.13% 9.23 MiB p/s ETA 9s50.52 MiB / 140.42 MiB [----------------->______________________________] 35.98% 9.05 MiB p/s ETA 9s51.81 MiB / 140.42 MiB [----------------->______________________________] 36.90% 9.05 MiB p/s ETA 9s53.36 MiB / 140.42 MiB [------------------>_____________________________] 38.00% 9.05 MiB p/s ETA 9s54.82 MiB / 140.42 MiB [------------------>_____________________________] 39.04% 8.92 MiB p/s ETA 9s56.46 MiB / 140.42 MiB [------------------->____________________________] 40.21% 8.92 MiB p/s ETA 9s57.62 MiB / 140.42 MiB [------------------->____________________________] 41.03% 8.92 MiB p/s ETA 9s60.03 MiB / 140.42 MiB [-------------------->___________________________] 42.75% 8.91 MiB p/s ETA 9s61.87 MiB / 140.42 MiB [--------------------->__________________________] 44.06% 8.91 MiB p/s ETA 8s63.64 MiB / 140.42 MiB [--------------------->__________________________] 45.32% 8.91 MiB p/s ETA 8s65.64 MiB / 140.42 MiB [---------------------->_________________________] 46.75% 8.94 MiB p/s ETA 8s66.92 MiB / 140.42 MiB [---------------------->_________________________] 47.66% 8.94 MiB p/s ETA 8s68.47 MiB / 140.42 MiB [----------------------->________________________] 48.76% 8.94 MiB p/s ETA 8s70.42 MiB / 140.42 MiB [------------------------>_______________________] 50.15% 8.88 MiB p/s ETA 7s71.80 MiB / 140.42 MiB [------------------------>_______________________] 51.13% 8.88 MiB p/s ETA 7s72.93 MiB / 140.42 MiB [------------------------>_______________________] 51.93% 8.88 MiB p/s ETA 7s74.29 MiB / 140.42 MiB [------------------------->______________________] 52.90% 8.72 MiB p/s ETA 7s75.58 MiB / 140.42 MiB [------------------------->______________________] 53.83% 8.72 MiB p/s ETA 7s77.42 MiB / 140.42 MiB [-------------------------->_____________________] 55.14% 8.72 MiB p/s ETA 7s78.53 MiB / 140.42 MiB [-------------------------->_____________________] 55.93% 8.61 MiB p/s ETA 7s79.38 MiB / 140.42 MiB [--------------------------->____________________] 56.53% 8.61 MiB p/s ETA 7s80.43 MiB / 140.42 MiB [--------------------------->____________________] 57.28% 8.61 MiB p/s ETA 6s81.55 MiB / 140.42 MiB [--------------------------->____________________] 58.07% 8.38 MiB p/s ETA 7s83.48 MiB / 140.42 MiB [---------------------------->___________________] 59.45% 8.38 MiB p/s ETA 6s85.90 MiB / 140.42 MiB [----------------------------->__________________] 61.18% 8.38 MiB p/s ETA 6s88.03 MiB / 140.42 MiB [------------------------------>_________________] 62.69% 8.54 MiB p/s ETA 6s89.58 MiB / 140.42 MiB [------------------------------>_________________] 63.80% 8.54 MiB p/s ETA 5s91.22 MiB / 140.42 MiB [------------------------------->________________] 64.96% 8.54 MiB p/s ETA 5s92.91 MiB / 140.42 MiB [------------------------------->________________] 66.17% 8.51 MiB p/s ETA 5s94.85 MiB / 140.42 MiB [-------------------------------->_______________] 67.55% 8.51 MiB p/s ETA 5s96.83 MiB / 140.42 MiB [--------------------------------->______________] 68.95% 8.51 MiB p/s ETA 5s98.22 MiB / 140.42 MiB [--------------------------------->______________] 69.95% 8.53 MiB p/s ETA 4s98.39 MiB / 140.42 MiB [--------------------------------->______________] 70.07% 8.53 MiB p/s ETA 4s99.74 MiB / 140.42 MiB [---------------------------------->_____________] 71.03% 8.53 MiB p/s ETA 4s101.41 MiB / 140.42 MiB [--------------------------------->_____________] 72.22% 8.33 MiB p/s ETA 4s103.09 MiB / 140.42 MiB [---------------------------------->____________] 73.42% 8.33 MiB p/s ETA 4s104.69 MiB / 140.42 MiB [----------------------------------->___________] 74.56% 8.33 MiB p/s ETA 4s105.93 MiB / 140.42 MiB [----------------------------------->___________] 75.44% 8.27 MiB p/s ETA 4s107.45 MiB / 140.42 MiB [----------------------------------->___________] 76.52% 8.27 MiB p/s ETA 3s109.04 MiB / 140.42 MiB [------------------------------------>__________] 77.65% 8.27 MiB p/s ETA 3s110.13 MiB / 140.42 MiB [------------------------------------>__________] 78.43% 8.19 MiB p/s ETA 3s111.27 MiB / 140.42 MiB [------------------------------------->_________] 79.24% 8.19 MiB p/s ETA 3s112.34 MiB / 140.42 MiB [------------------------------------->_________] 80.00% 8.19 MiB p/s ETA 3s113.73 MiB / 140.42 MiB [-------------------------------------->________] 80.99% 8.05 MiB p/s ETA 3s115.04 MiB / 140.42 MiB [-------------------------------------->________] 81.93% 8.05 MiB p/s ETA 3s116.59 MiB / 140.42 MiB [--------------------------------------->_______] 83.03% 8.05 MiB p/s ETA 2s118.64 MiB / 140.42 MiB [--------------------------------------->_______] 84.49% 8.06 MiB p/s ETA 2s120.64 MiB / 140.42 MiB [---------------------------------------->______] 85.91% 8.06 MiB p/s ETA 2s122.45 MiB / 140.42 MiB [---------------------------------------->______] 87.20% 8.06 MiB p/s ETA 2s124.70 MiB / 140.42 MiB [----------------------------------------->_____] 88.80% 8.19 MiB p/s ETA 1s127.30 MiB / 140.42 MiB [------------------------------------------>____] 90.65% 8.19 MiB p/s ETA 1s129.20 MiB / 140.42 MiB [------------------------------------------->___] 92.01% 8.19 MiB p/s ETA 1s131.17 MiB / 140.42 MiB [------------------------------------------->___] 93.41% 8.36 MiB p/s ETA 1s133.37 MiB / 140.42 MiB [-------------------------------------------->__] 94.98% 8.36 MiB p/s ETA 0s135.63 MiB / 140.42 MiB [--------------------------------------------->_] 96.59% 8.36 MiB p/s ETA 0s137.38 MiB / 140.42 MiB [--------------------------------------------->_] 97.84% 8.49 MiB p/s ETA 0s139.68 MiB / 140.42 MiB [---------------------------------------------->] 99.48% 8.49 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 8.49 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 8.27 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 8.27 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 8.27 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 7.73 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 7.73 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 7.73 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 7.23 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 7.23 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 7.23 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 6.77 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 6.77 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 6.77 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 6.33 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 6.33 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 5.92 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 5.92 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 5.92 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 5.92 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 5.54 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 5.54 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 5.54 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 5.18 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 5.18 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 5.18 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 4.85 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 4.85 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 4.85 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 4.54 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 4.54 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 4.54 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 4.24 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 4.24 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 4.24 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 3.97 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 3.97 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 3.97 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 3.71 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 3.71 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 3.71 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 3.47 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 3.47 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 3.47 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 3.25 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 3.25 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 3.25 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 3.04 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 3.04 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 3.04 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 2.84 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 2.84 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 2.84 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 2.66 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 2.66 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 2.66 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 2.49 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 2.49 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 2.49 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 2.33 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 2.33 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 2.33 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 2.18 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 2.18 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 2.18 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 2.04 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 2.04 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 2.04 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 1.91 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 1.91 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 1.91 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 1.78 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 1.78 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 1.78 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 1.67 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 1.67 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 1.67 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 1.56 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 1.56 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 1.56 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 1.46 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 1.46 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 1.46 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 1.37 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 1.37 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 1.37 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 1.28 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 1.28 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 1.28 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 1.19 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 1.19 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 1.19 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 1.12 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 1.12 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 1.12 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 1.05 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 1.05 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 1.05 MiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------>] 100.00% 1001.76 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------>] 100.00% 1001.76 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------>] 100.00% 1001.76 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 937.13 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 937.13 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 937.13 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 876.67 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 876.67 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 876.67 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 820.11 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 820.11 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 820.11 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 767.20 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 767.20 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 767.20 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 717.70 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 717.70 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 717.70 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 671.40 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 671.40 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 671.40 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 628.08 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 628.08 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 628.08 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 587.56 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 587.56 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 587.56 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 549.66 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 514.19 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 514.19 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 514.19 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 514.19 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 481.02 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 481.02 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 481.02 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 449.99 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 449.99 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 449.99 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 420.96 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 420.96 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 420.96 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 393.80 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 393.80 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 393.80 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 368.39 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 368.39 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 368.39 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 344.62 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 344.62 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 344.62 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 322.39 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 322.39 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 322.39 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 301.59 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 301.59 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 301.59 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 282.13 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 282.13 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 282.13 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 263.93 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 263.93 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 263.93 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 246.90 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 246.90 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 246.90 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 230.97 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 230.97 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 230.97 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 216.07 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 216.07 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 216.07 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 202.13 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 202.13 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 202.13 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 189.09 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 189.09 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 189.09 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 176.89 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 176.89 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 176.89 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 165.48 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 165.48 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 165.48 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 165.48 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 154.80 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 154.80 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 154.80 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 144.82 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 144.82 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 144.82 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 135.47 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 135.47 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 135.47 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 126.73 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 126.73 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 126.73 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 118.56 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 118.56 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 118.56 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 110.91 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 110.91 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 110.91 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 103.75 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 103.75 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [------------------------------------------->] 100.00% 103.75 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 97.06 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 97.06 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 97.06 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 90.80 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 90.80 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 90.80 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 84.94 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 84.94 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 84.94 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 79.46 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 79.46 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 79.46 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 74.33 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 74.33 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 74.33 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 69.54 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 69.54 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 69.54 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 65.05 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 65.05 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 65.05 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 60.85 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 60.85 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 60.85 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 56.93 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 56.93 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 56.93 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 53.25 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 53.25 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 53.25 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 49.82 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 49.82 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 49.82 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 46.61 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 46.61 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 46.61 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 43.60 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 43.60 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 43.60 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 40.79 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 40.79 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 40.79 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 38.15 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 38.15 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 38.15 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 35.69 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 35.69 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 35.69 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 33.39 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 33.39 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 33.39 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 31.24 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 31.24 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 31.24 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 29.22 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 29.22 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 29.22 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 27.33 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 27.33 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 27.33 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 25.57 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 25.57 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 25.57 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 23.92 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 23.92 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 23.92 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 22.38 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 22.38 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 22.38 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 20.93 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 20.93 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 20.93 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 19.58 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 19.58 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 19.58 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 18.32 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 18.32 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 18.32 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 17.14 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 17.14 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 17.14 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 16.03 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 16.03 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 16.03 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 15.00 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 15.00 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 15.00 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 14.03 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 14.03 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 14.03 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 13.13 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 13.13 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 13.13 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 12.28 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 12.28 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 12.28 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 11.49 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 11.49 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 11.49 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 10.75 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 10.75 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 10.75 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 10.05 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 10.05 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-------------------------------------------->] 100.00% 10.05 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 9.40 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 9.40 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 9.40 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 8.80 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 8.80 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 8.80 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 8.23 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 8.23 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 8.23 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 7.70 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 7.70 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 7.70 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 7.20 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 7.20 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 7.20 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 6.74 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 6.74 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 6.74 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 6.30 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 6.30 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 6.30 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 5.90 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 5.90 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 5.90 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 5.52 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 5.52 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 5.52 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 5.16 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 5.16 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 5.16 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 4.83 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 4.83 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 4.83 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 4.52 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 4.52 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 4.52 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 4.22 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 4.22 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 4.22 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 3.95 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 3.95 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 3.95 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 3.70 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 3.70 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 3.70 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 3.46 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 3.46 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 3.46 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 3.24 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [--------------------------------------------->] 100.00% 3.24 KiB p/s ETA 0s140.42 MiB / 140.42 MiB [-----------------------------------------------] 100.00% 1.55 MiB p/s 1m31s2026-12-01T20:01:01Z	INFO	[vulndb] Artifact successfully downloaded	repo="mirror.gcr.io/aquasec/trivy-db:2"
+2026-12-01T20:01:01Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-01T20:01:01Z	INFO	[secret] Secret scanning is enabled
+2026-12-01T20:01:01Z	INFO	[secret] If your scanning is slow, please try '--scanners vuln' to disable secret scanning
+2026-12-01T20:01:01Z	INFO	[secret] Please see https://trivy.dev/docs/v0.76/guide/scanner/secret#recommendation for faster secret detection
+2026-12-01T20:01:13Z	INFO	[python] Licenses acquired from one or more METADATA files may be subject to additional terms. Use `--debug` flag to see all affected packages.
+2026-12-01T20:01:14Z	WARN	Third-party SBOM may lead to inaccurate vulnerability detection
+2026-12-01T20:01:14Z	WARN	Recommend using Trivy to generate SBOMs
+2026-12-01T20:01:18Z	WARN	Third-party SBOM may lead to inaccurate vulnerability detection
+2026-12-01T20:01:18Z	WARN	Recommend using Trivy to generate SBOMs
+2026-12-01T20:01:20Z	INFO	Detected OS	family="alpine" version="3.24.4"
+2026-12-01T20:01:20Z	INFO	[alpine] Detecting vulnerabilities...	os_version="3.24" repository="3.24" pkg_num=29
+2026-12-01T20:01:20Z	INFO	Number of language-specific files	num=1
+2026-12-01T20:01:20Z	INFO	[python-pkg] Detecting vulnerabilities...
+
+📣 [34mNotices:[0m
+  - Version 0.77.0 of Trivy is now available, current version is 0.76.2
+
+To suppress version checks, run Trivy scans with the --skip-version-check flag
+
+
+Report Summary
+
+┌──────────────────────────────────────────────────────────────────────────────────┬────────────┬─────────────────┬─────────┐
+│                                      Target                                      │    Type    │ Vulnerabilities │ Secrets │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ /scan/ButtersVegImage.tar (alpine 3.24.4)                                        │   alpine   │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.13/site-packages/blinker-1.9.0.dist-info/METADATA          │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.13/site-packages/click-8.5.1.dist-info/METADATA            │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.13/site-packages/et_xmlfile-2.0.0.dist-info/METADATA       │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.13/site-packages/flask-3.1.3.dist-info/METADATA            │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.13/site-packages/flask_wtf-1.2.2.dist-info/METADATA        │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.13/site-packages/gunicorn-23.0.0.dist-info/METADATA        │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.13/site-packages/itsdangerous-2.2.0.dist-info/METADATA     │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.13/site-packages/jinja2-3.1.6.dist-info/METADATA           │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.13/site-packages/markupsafe-3.0.4.dist-info/METADATA       │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.13/site-packages/openpyxl-3.1.5.dist-info/METADATA         │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.13/site-packages/packaging-26.4.dist-info/METADATA         │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.13/site-packages/prometheus_client-0.25.0.dist-info/METAD- │ python-pkg │        0        │    -    │
+│ ATA                                                                              │            │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.13/site-packages/werkzeug-3.1.9.dist-info/METADATA         │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.13/site-packages/wtforms-3.3.2.dist-info/METADATA          │ python-pkg │        0        │    -    │
+└──────────────────────────────────────────────────────────────────────────────────┴────────────┴─────────────────┴─────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline>del /Q ButtersVegImage.tar 
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Release - Docker Hub)
+[Pipeline] withCredentials
+Masking supported pattern matches of %DOCKERHUB_TOKEN%
+[Pipeline] {
+[Pipeline] bat
+Login Succeeded
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline>docker tag butters-veg:723f8b5e7aff94b8b71f6871397aa24e09515188 sandygcoding/butters-veg:723f8b5e7aff94b8b71f6871397aa24e09515188 
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline>docker push sandygcoding/butters-veg:723f8b5e7aff94b8b71f6871397aa24e09515188 
+The push refers to repository [docker.io/sandygcoding/butters-veg]
+44136fa355b3: Waiting
+881fc932939e: Waiting
+ce6949f6b532: Waiting
+29e468bd47c7: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+ce6949f6b532: Waiting
+29e468bd47c7: Waiting
+881fc932939e: Waiting
+ce6949f6b532: Waiting
+29e468bd47c7: Waiting
+44136fa355b3: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+ce6949f6b532: Waiting
+29e468bd47c7: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+ce6949f6b532: Waiting
+29e468bd47c7: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+ce6949f6b532: Waiting
+29e468bd47c7: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+ce6949f6b532: Waiting
+29e468bd47c7: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+ce6949f6b532: Waiting
+29e468bd47c7: Waiting
+ce6949f6b532: Waiting
+29e468bd47c7: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+44136fa355b3: Already exists
+881fc932939e: Waiting
+ce6949f6b532: Layer already exists
+29e468bd47c7: Waiting
+17af2db0edc9: Waiting
+f9abc654947e: Waiting
+29e468bd47c7: Waiting
+17af2db0edc9: Waiting
+f9abc654947e: Waiting
+41c6bbf55066: Waiting
+881fc932939e: Layer already exists
+29e468bd47c7: Waiting
+17af2db0edc9: Waiting
+f9abc654947e: Waiting
+41c6bbf55066: Waiting
+41c6bbf55066: Waiting
+ea5485f111e1: Waiting
+26510eae51ca: Waiting
+29e468bd47c7: Waiting
+17af2db0edc9: Layer already exists
+f9abc654947e: Layer already exists
+26510eae51ca: Waiting
+41c6bbf55066: Waiting
+ea5485f111e1: Waiting
+ea5485f111e1: Waiting
+26510eae51ca: Waiting
+26510eae51ca: Waiting
+29e468bd47c7: Pushed
+5554619e04f3: Waiting
+5554619e04f3: Waiting
+1b47c8c8cf5a: Waiting
+5554619e04f3: Waiting
+1b47c8c8cf5a: Waiting
+5554619e04f3: Waiting
+1b47c8c8cf5a: Waiting
+1b47c8c8cf5a: Waiting
+5554619e04f3: Pushed
+a2f753d08e15: Waiting
+a2f753d08e15: Waiting
+a2f753d08e15: Waiting
+a2f753d08e15: Waiting
+26510eae51ca: Pushed
+e9498f4d86b0: Waiting
+e9498f4d86b0: Waiting
+a2f753d08e15: Pushed
+826e8a8d7a46: Waiting
+826e8a8d7a46: Waiting
+e9498f4d86b0: Waiting
+826e8a8d7a46: Waiting
+826e8a8d7a46: Waiting
+41c6bbf55066: Pushed
+520917afbf10: Waiting
+520917afbf10: Waiting
+520917afbf10: Waiting
+520917afbf10: Waiting
+3533d6a8aef1: Waiting
+e9498f4d86b0: Pushed
+3533d6a8aef1: Waiting
+ea5485f111e1: Pushed
+3db0e5b7a97f: Waiting
+d4d75161fbec: Waiting
+826e8a8d7a46: Pushed
+3db0e5b7a97f: Waiting
+3533d6a8aef1: Waiting
+3db0e5b7a97f: Waiting
+d4d75161fbec: Waiting
+3db0e5b7a97f: Waiting
+d4d75161fbec: Waiting
+520917afbf10: Pushed
+d4d75161fbec: Waiting
+3533d6a8aef1: Pushed
+d4d75161fbec: Pushed
+3db0e5b7a97f: Pushed
+1b47c8c8cf5a: Pushed
+723f8b5e7aff94b8b71f6871397aa24e09515188: digest: sha256:05084636100b5f08c53b1090a6ffb78490411fb1bc9526d345432a926f32c512 size: 856
+[Pipeline] echo
+Successfully released sandygcoding/butters-veg:723f8b5e7aff94b8b71f6871397aa24e09515188
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline>docker logout 
+Removing login credentials for https://index.docker.io/v1/
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deploy - Terraform and Kubernetes)
+[Pipeline] echo
+Verifying Terraform availability
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline>terraform version 
+Terraform v1.17.0
+on windows_amd64
+
+Your version of Terraform is out of date! The latest version
+is 1.17.2. You can update by downloading from https://developer.hashicorp.com/terraform/install
+
+[Pipeline] echo
+Verifying Kubernetes connectivity
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline>kubectl --context minikube get nodes 
+NAME       STATUS   ROLES           AGE    VERSION
+minikube   Ready    control-plane   3d7h   v1.37.0
+[Pipeline] echo
+Verifying Kubernetes secret exists
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline>kubectl --context minikube get secret butters-veg-secret 
+NAME                 TYPE     DATA   AGE
+butters-veg-secret   Opaque   1      26h
+[Pipeline] echo
+Deploying approved image sandygcoding/butters-veg:723f8b5e7aff94b8b71f6871397aa24e09515188
+[Pipeline] withCredentials
+Masking supported pattern matches of %TF_TOKEN_app_terraform_io%
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] dir
+Running in C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline\Terraform
+[Pipeline] {
+[Pipeline] echo
+Initialising Terraform
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline\Terraform>terraform init -input=false 
+[0m[1mInitializing HCP Terraform...[0m
+
+[0m[1mInitializing provider plugins...[0m
+- Reusing version 2.38.0 of hashicorp/kubernetes from the dependency lock file
+- Using previously-installed hashicorp/kubernetes v2.38.0
+
+[0m[1m[32mHCP Terraform has been successfully initialized![0m[32m[0m
+[Pipeline] echo
+Validating infrastructure configuration
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline\Terraform>terraform validate 
+[32m[1mSuccess![0m The configuration is valid.
+[0m
+[Pipeline] echo
+Planning infrastructure changes
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline\Terraform>terraform plan -input=false -out="Deployment.tfplan" 
+Acquiring state lock. This may take a few moments...
+[0m[1mkubernetes_service_v1.ButtersVegService: Refreshing state... [id=default/butters-veg-service][0m
+[0m[1mkubernetes_persistent_volume_claim_v1.StockStorage: Refreshing state... [id=default/butters-veg-storage][0m
+[0m[1mkubernetes_deployment_v1.ButtersVeg: Refreshing state... [id=default/butters-veg][0m
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  [33m~[0m update in-place[0m
+
+Terraform will perform the following actions:
+
+[1m  # kubernetes_deployment_v1.ButtersVeg[0m will be updated in-place
+[0m  [33m~[0m[0m resource "kubernetes_deployment_v1" "ButtersVeg" {
+        id               = "default/butters-veg"
+        [90m# (1 unchanged attribute hidden)[0m[0m
+
+      [33m~[0m[0m spec {
+            [90m# (5 unchanged attributes hidden)[0m[0m
+
+          [33m~[0m[0m template {
+              [33m~[0m[0m spec {
+                    [90m# (18 unchanged attributes hidden)[0m[0m
+
+                  [33m~[0m[0m container {
+                      [33m~[0m[0m image                      = "sandygcoding/butters-veg:351067ead7345eb3f73f831d7940364f575117e8" [33m->[0m[0m "sandygcoding/butters-veg:723f8b5e7aff94b8b71f6871397aa24e09515188"
+                        name                       = "butters-veg"
+                        [90m# (9 unchanged attributes hidden)[0m[0m
+
+                        [90m# (4 unchanged blocks hidden)[0m[0m
+                    }
+
+                  [33m~[0m[0m init_container {
+                      [33m~[0m[0m image                      = "sandygcoding/butters-veg:351067ead7345eb3f73f831d7940364f575117e8" [33m->[0m[0m "sandygcoding/butters-veg:723f8b5e7aff94b8b71f6871397aa24e09515188"
+                        name                       = "initialise-stock"
+                        [90m# (9 unchanged attributes hidden)[0m[0m
+
+                        [90m# (3 unchanged blocks hidden)[0m[0m
+                    }
+
+                    [90m# (1 unchanged block hidden)[0m[0m
+                }
+
+                [90m# (1 unchanged block hidden)[0m[0m
+            }
+
+            [90m# (2 unchanged blocks hidden)[0m[0m
+        }
+
+        [90m# (1 unchanged block hidden)[0m[0m
+    }
+
+[1mPlan:[0m [0m0 to add, 1 to change, 0 to destroy.
+[Pipeline] echo
+Checking for destructive infrastructure changes
+[Pipeline] powershell
+Infrastructure safety check passed
+[Pipeline] echo
+Applying approved infrastructure plan
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline\Terraform>terraform apply -input=false "Deployment.tfplan" 
+[0m[1mkubernetes_deployment_v1.ButtersVeg: Modifying... [id=default/butters-veg][0m[0m
+[0m[1mkubernetes_deployment_v1.ButtersVeg: Still modifying... [id=default/butters-veg, 00m10s elapsed][0m[0m
+[0m[1mkubernetes_deployment_v1.ButtersVeg: Still modifying... [id=default/butters-veg, 00m20s elapsed][0m[0m
+[0m[1mkubernetes_deployment_v1.ButtersVeg: Modifications complete after 27s [id=default/butters-veg][0m
+[0m[1m[32m
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed.[0m
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] echo
+Waiting for deployment to complete
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline>kubectl --context minikube rollout status deployment/butters-veg --timeout=180s 
+deployment "butters-veg" successfully rolled out
+[Pipeline] echo
+Verifying deployment
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline>kubectl --context minikube get pods 
+NAME                           READY   STATUS    RESTARTS   AGE
+butters-veg-65d46f899c-npw96   1/1     Running   0          24s
+grafana-65756fc976-6hvxl       1/1     Running   0          27m
+prometheus-6df9887864-pbc5j    1/1     Running   0          27m
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline>kubectl --context minikube get pvc 
+NAME                  STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+butters-veg-storage   Bound    pvc-4ac125ac-0408-41d5-a867-da31debdb21b   1Gi        RWO            standard       <unset>                 26h
+grafana-storage       Bound    pvc-6ea268c2-dba5-47be-a904-66d4166d0958   1Gi        RWO            standard       <unset>                 11h
+prometheus-storage    Bound    pvc-13e464f2-2a6e-4ff8-852f-753e4959e5de   1Gi        RWO            standard       <unset>                 11h
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline>kubectl --context minikube get services 
+NAME                  TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE
+butters-veg-service   ClusterIP   10.104.197.228   <none>        80/TCP     26h
+grafana-service       ClusterIP   10.100.36.245    <none>        3000/TCP   23h
+kubernetes            ClusterIP   10.96.0.1        <none>        443/TCP    3d7h
+prometheus-service    ClusterIP   10.111.90.101    <none>        9090/TCP   23h
+[Pipeline] echo
+Verifying application responds successfully
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline>kubectl --context minikube exec deployment/butters-veg -- python -c "import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:5000/', timeout=10).status)" 
+Defaulted container "butters-veg" out of: butters-veg, initialise-stock (init)
+200
+[Pipeline] echo
+Butters Veg deployment successful
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Monitor - Prometheus and Grafana)
+[Pipeline] echo
+Deploying monitoring infrastructure
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline>kubectl --context minikube apply -f Monitor/ 
+configmap/grafana-config unchanged
+configmap/grafana-dashboard unchanged
+deployment.apps/grafana unchanged
+service/grafana-service unchanged
+persistentvolumeclaim/prometheus-storage unchanged
+persistentvolumeclaim/grafana-storage unchanged
+configmap/prometheus-config unchanged
+deployment.apps/prometheus unchanged
+service/prometheus-service unchanged
+[Pipeline] echo
+Reloading monitoring configurations
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline>kubectl --context minikube rollout restart deployment/prometheus 
+deployment.apps/prometheus restarted
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline>kubectl --context minikube rollout restart deployment/grafana 
+deployment.apps/grafana restarted
+[Pipeline] echo
+Waiting for monitoring deployments
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline>kubectl --context minikube rollout status deployment/prometheus --timeout=180s 
+Waiting for deployment "prometheus" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "prometheus" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "prometheus" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "prometheus" rollout to finish: 0 of 1 updated replicas are available...
+deployment "prometheus" successfully rolled out
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline>kubectl --context minikube rollout status deployment/grafana --timeout=180s 
+deployment "grafana" successfully rolled out
+[Pipeline] echo
+Verifying monitoring infrastructure
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline>kubectl --context minikube get pods 
+NAME                           READY   STATUS    RESTARTS   AGE
+butters-veg-65d46f899c-npw96   1/1     Running   0          54s
+grafana-6d8d55f9fb-xz8zd       1/1     Running   0          5s
+prometheus-7dd596ccbd-nxx58    1/1     Running   0          5s
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline>kubectl --context minikube get pvc 
+NAME                  STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+butters-veg-storage   Bound    pvc-4ac125ac-0408-41d5-a867-da31debdb21b   1Gi        RWO            standard       <unset>                 26h
+grafana-storage       Bound    pvc-6ea268c2-dba5-47be-a904-66d4166d0958   1Gi        RWO            standard       <unset>                 11h
+prometheus-storage    Bound    pvc-13e464f2-2a6e-4ff8-852f-753e4959e5de   1Gi        RWO            standard       <unset>                 11h
+[Pipeline] echo
+Verifying Prometheus metrics collection
+[Pipeline] retry
+[Pipeline] {
+[Pipeline] sleep
+Sleeping for 15 sec
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline>kubectl --context minikube exec deployment/butters-veg -- python -c "import json, urllib.request; data=json.load(urllib.request.urlopen('http://prometheus-service:9090/api/v1/targets', timeout=10)); assert any(t['labels'].get('job') == 'butters-veg' and t['health'] == 'up' for t in data['data']['activeTargets']); print('Prometheus metrics collection successful')" 
+Defaulted container "butters-veg" out of: butters-veg, initialise-stock (init)
+Prometheus metrics collection successful
+[Pipeline] }
+[Pipeline] // retry
+[Pipeline] echo
+Verifying Grafana health
+[Pipeline] retry
+[Pipeline] {
+[Pipeline] sleep
+Sleeping for 5 sec
+[Pipeline] bat
+
+C:\Program Files\Jenkins\workspace\L00205876_DevopsInAction_MiniPipeline>kubectl --context minikube exec deployment/butters-veg -- python -c "import json, urllib.request; data=json.load(urllib.request.urlopen('http://grafana-service:3000/api/health', timeout=10)); assert data['database'] == 'ok'; print('Grafana health check successful')" 
+Defaulted container "butters-veg" out of: butters-veg, initialise-stock (init)
+Grafana health check successful
+[Pipeline] }
+[Pipeline] // retry
+[Pipeline] echo
+Monitoring deployment successful
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS

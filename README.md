@@ -1,6 +1,15 @@
 # L00205876_DevopsInAction_MiniPipeline
 Demo Pipeline for Task3
 
+Project Overview
+
+Butters Veg is a Python application using Flask to allow users to buy and sell vegetables through a web browser.
+
+This project demonstrates the eight stages of the DevOps lifecycle: Plan, Code, Build, Test, Release, Deploy, Operate and Monitor.
+
+The completed CI/CD pipeline integrates GitHub, Jenkins, Pytest, SonarQube, pip-audit, Docker, Trivy, Docker Hub, Kubernetes, Minikube, Terraform, HCP Terraform, Prometheus and Grafana.
+
+The following documentation records the development of my pipeline, including the challenges encountered, corrective measures and continuous improvements.
 
 This repo will be used to demonstrate a small DevOps Pipeline.
 
@@ -18,6 +27,7 @@ If a user chooses to sell an item already listed, the workbook is updated.
 
 I have manually tested the contingencies.
 
+## Initial Approach – Superseded Implementation
 I now need to create a java app which I have not done before, before I can run the build in Maven.
 
 My overall goal is to deploy the code to website where users can buy and sell vegetables based on the quantity in stock.
@@ -41,6 +51,8 @@ I use my Google Drive for my college work and laptop is old but a Google tip sug
 
 I was unable to automate Deploymnent to EC2 using this pipeline structure. I have decided to restart with my original python code and look at more suitable tools. Trying to convert it to Java just to use Maven was not a good idea.
 
+
+## Revised Approach – Python and Jenkins
 I created a new Pipeline in Jenkins and configured this repository. I added a test script to see if Jenkins could read the JenkinsFile.
 
 BUILD:
@@ -147,7 +159,7 @@ The subsequent SonarQube analysis confirmed that the identified security issue h
 
 Further demonstrates the importance of integrating static analysis, security remediation and automated regression testing into the CI/CD pipeline.
 
-TODO: Invetsigate dependency vulnerability with Python Version and third party software - DONE
+Invetsigate dependency vulnerability with Python Version and third party software - DONE
 
 I installed Python 3.13 on my local machine to ensure I was within the recommended Python Version range recommended by SonarQube.
 I modified my JenkinsFile to specify Python 3.13 both in the build and testing.
@@ -192,7 +204,7 @@ Kubernetes Secrets are used to provide the application's secret key without stor
 The automated deployment was successful, and subsequent testing confirmed that business data was retained.
 This demonstrates automated deployment, application recovery and data persistence. The underlying Minikube cluster and Kubernetes Secret were provisioned manually.
 
-gMonitoring – Prometheus and Grafana
+Monitoring – Prometheus and Grafana
 
 I initially configured Prometheus and Grafana manually to gain a better understanding of both tools. I created four dashboard panels to monitor application availability, HTTP requests, response times and server errors. I also configured and successfully tested an alert for application unavailability.
 
@@ -205,6 +217,7 @@ Finally, I updated my JenkinsFile to automate the deployment of the monitoring i
 Following the integration of all feature branches into main, I successfully executed the complete end-to-end Jenkins pipeline and saved the build results in my Evidence folder.
 
 Added Trigger to Jenkins File before pushing README to test a Build will be triggered. Jenkins is set to check GitHub for changes every two minutes.
+NOTE: After the Terraform trigger I increased the trigger time to 9mins as new builds take over 7mins.
 
 Build #41 was triggered by the updated README after Build #40. The build was successful. I documented this with screen shots and I have now added the complete console output from Jenkins
 
@@ -237,6 +250,7 @@ Retain v1.0.0 as the stable baseline. Do not merge unsuccessful experimental cha
 ### Deploy – Terraform
 
 Having successfully implemented automated deployment using Kubernetes manifests, I decided to further improve my pipeline by introducing Terraform.
+As a precaution, I removed Poll SCM Triggers from Jenkins to stop New Builds while I was making changes.
 
 I configured HCP Terraform to manage the infrastructure state remotely, using local execution to communicate with my Minikube cluster. I imported my existing Deployment, Service and Persistent Volume Claim rather than recreating the infrastructure.
 
@@ -248,14 +262,38 @@ The subsequent deployment was successful, and a further Terraform plan confirmed
 
 The next step is to integrate Terraform into Jenkins, replacing the existing application deployment commands while retaining the automated monitoring deployment.
 
-#### Terraform Integration with Jenkins
+#### Terraform Integration with Jenkins ####
 
 Following successful local testing, I updated my JenkinsFile to incorporate Terraform into the Deploy stage of my pipeline.
-
 Jenkins dynamically passes the approved Docker image reference to Terraform, eliminating the need for manual input. Authentication with HCP Terraform is managed securely through Jenkins credentials.
 
 I also introduced an automated safety check to prevent Terraform from applying plans that would delete or replace existing infrastructure.
-
 Terraform now manages the application Deployment, Service and Persistent Volume Claim, while kubectl continues to perform operational verification and manage the monitoring infrastructure.
 
 The complete pipeline was successfully tested on the Terraform branch before merging into main.
+
+After the Terraform Branch was merged with main and the Poll SCM Trigger was added back to Jenkins, and Build 48 was Triggered. The Build ran successfully with Terraform and the console output has been saved in Evidence.
+
+****Environment and Prerequisites***
+The pipeline operates within a local Windows environment and requires:
+Git and GitHub
+Python 3.13
+Java JDK 25
+Jenkins controller and connected agent
+SonarQube
+Docker Desktop and Docker Hub
+Minikube and kubectl
+Terraform and HCP Terraform
+Configured Jenkins credentials and Kubernetes Secret
+Jenkins automates the build, testing, security scanning, release, application deployment and monitoring deployment. The underlying local environment must be running before the pipeline is executed.
+
+Accessing the Application and Monitoring Tools
+The following commands are used in separate terminals to access the deployed services:
+Butters Veg – localhost:8081
+kubectl --context minikube port-forward service/butters-veg-service 8081:80
+Prometheus – localhost:9090
+kubectl --context minikube port-forward service/prometheus-service 9090:9090
+Grafana – localhost:3000
+kubectl --context minikube port-forward service/grafana-service 3000:3000
+
+Documentation Branch was created for final README and evidence as branch security prevents commits to the main.
