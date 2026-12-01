@@ -247,3 +247,15 @@ Although the Terraform configuration passed validation, the initial deployment f
 The subsequent deployment was successful, and a further Terraform plan confirmed that no additional infrastructure changes were required. I also verified application functionality and the integrity of the existing stock data.
 
 The next step is to integrate Terraform into Jenkins, replacing the existing application deployment commands while retaining the automated monitoring deployment.
+
+#### Terraform Integration with Jenkins
+
+Following successful local testing, I updated my JenkinsFile to incorporate Terraform into the Deploy stage of my pipeline.
+
+Jenkins dynamically passes the approved Docker image reference to Terraform, eliminating the need for manual input. Authentication with HCP Terraform is managed securely through Jenkins credentials.
+
+I also introduced an automated safety check to prevent Terraform from applying plans that would delete or replace existing infrastructure.
+
+Terraform now manages the application Deployment, Service and Persistent Volume Claim, while kubectl continues to perform operational verification and manage the monitoring infrastructure.
+
+The complete pipeline was successfully tested on the Terraform branch before merging into main.
