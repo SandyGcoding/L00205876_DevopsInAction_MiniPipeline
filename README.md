@@ -204,4 +204,6 @@ Finally, I updated my JenkinsFile to automate the deployment of the monitoring i
 
 Following the integration of all feature branches into main, I successfully executed the complete end-to-end Jenkins pipeline and saved the build results in my Evidence folder.
 
-Added Trigger to Jenkins File before pushing README to test a Build will be triggered. Jenkins is set to check GitHub for changes every two minutes
+Added Trigger to Jenkins File before pushing README to test a Build will be triggered. Jenkins is set to check GitHub for changes every two minutes.
+
+Build #41 was triggered by the updated README after Build #40. The build was successful. I documented this with screen shots and I have now added the complete console output from Jenkins
