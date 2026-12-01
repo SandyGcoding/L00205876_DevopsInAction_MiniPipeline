@@ -207,3 +207,5 @@ Following the integration of all feature branches into main, I successfully exec
 Added Trigger to Jenkins File before pushing README to test a Build will be triggered. Jenkins is set to check GitHub for changes every two minutes.
 
 Build #41 was triggered by the updated README after Build #40. The build was successful. I documented this with screen shots and I have now added the complete console output from Jenkins
+
+I enabled branch protection on main to prevent direct changes and enforce the use of pull requests, including changes made by the repository administrator.
