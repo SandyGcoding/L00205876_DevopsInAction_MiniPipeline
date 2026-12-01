@@ -203,3 +203,5 @@ I tested the persistent storage by restarting both deployments and confirmed tha
 Finally, I updated my JenkinsFile to automate the deployment of the monitoring infrastructure and verify that both tools were functioning correctly. The pipeline completed successfully.
 
 Following the integration of all feature branches into main, I successfully executed the complete end-to-end Jenkins pipeline and saved the build results in my Evidence folder.
+
+Added Trigger to Jenkins File before pushing README to test a Build will be triggered. Jenkins is set to check GitHub for changes every two minutes
