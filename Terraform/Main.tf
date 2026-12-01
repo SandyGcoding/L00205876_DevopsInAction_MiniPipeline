@@ -54,12 +54,17 @@ resource "kubernetes_deployment_v1" "ButtersVeg" {
       }
 
       spec {
+        # Disable unnecessary service account tokens and service links
+        automount_service_account_token = false
+        enable_service_links            = false
         init_container {
           name  = "initialise-stock"
           image = var.Image
 
           security_context {
             run_as_user = 0
+            # Prevent privilege escalation within the initialisation container
+             allow_privilege_escalation = false
           }
 
           command = [
