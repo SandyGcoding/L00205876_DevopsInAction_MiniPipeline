@@ -233,3 +233,17 @@ I prioritised completing a functioning pipeline before introducing additional in
 
 **Risk Management**
 Retain v1.0.0 as the stable baseline. Do not merge unsuccessful experimental changes into main.
+
+### Deploy – Terraform
+
+Having successfully implemented automated deployment using Kubernetes manifests, I decided to further improve my pipeline by introducing Terraform.
+
+I configured HCP Terraform to manage the infrastructure state remotely, using local execution to communicate with my Minikube cluster. I imported my existing Deployment, Service and Persistent Volume Claim rather than recreating the infrastructure.
+
+The initial Terraform plan identified three unintended security configuration changes. I amended Main.tf to retain the existing security settings before proceeding.
+
+Although the Terraform configuration passed validation, the initial deployment failed due to Windows line endings in the shell commands. I investigated the error, converted Main.tf to Unix (LF) format and added a .gitattributes file to prevent recurrence.
+
+The subsequent deployment was successful, and a further Terraform plan confirmed that no additional infrastructure changes were required. I also verified application functionality and the integrity of the existing stock data.
+
+The next step is to integrate Terraform into Jenkins, replacing the existing application deployment commands while retaining the automated monitoring deployment.
