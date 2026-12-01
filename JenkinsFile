@@ -47,6 +47,7 @@ node ('Sandy') {
             bat "\"${scannerHome}\\bin\\sonar-scanner.bat\""
 
         }
+    } /*correct SonarQube and pip-audit scanning at once*/
 
     stage('Vulnerability Scanning - pip-audit') {
 
@@ -57,8 +58,10 @@ node ('Sandy') {
         echo 'Scanning Python dependencies for known vulnerabilities'
 
         bat '.venv313\\Scripts\\python.exe -m pip_audit --local'
+        
     }
-    }
+
+
     def ImageTag = ''
     def LocalImage = ''
 	def ReleaseImage = ''
@@ -210,4 +213,41 @@ node ('Sandy') {
 
 		echo 'Butters Veg deployment successful'
 	}
+/*Add Monitoring with Prometheus and Grafana to the Kubernetes cluster for real-time metrics and visualization of the Butters Veg application performance.*/
+    stage('Monitor - Prometheus and Grafana') {
+
+        echo 'Deploying monitoring infrastructure'
+        bat 'kubectl --context minikube apply -f Monitor/'
+
+        echo 'Reloading monitoring configurations'
+        bat 'kubectl --context minikube rollout restart deployment/prometheus'
+        bat 'kubectl --context minikube rollout restart deployment/grafana'
+
+        echo 'Waiting for monitoring deployments'
+        bat 'kubectl --context minikube rollout status deployment/prometheus --timeout=180s'
+        bat 'kubectl --context minikube rollout status deployment/grafana --timeout=180s'
+
+        echo 'Verifying monitoring infrastructure'
+        bat 'kubectl --context minikube get pods'
+        bat 'kubectl --context minikube get pvc'
+
+        echo 'Verifying Prometheus metrics collection'
+
+        retry(5) {
+            sleep time: 15, unit: 'SECONDS'
+
+            bat 'kubectl --context minikube exec deployment/butters-veg -- python -c "import json, urllib.request; data=json.load(urllib.request.urlopen(\'http://prometheus-service:9090/api/v1/targets\', timeout=10)); assert any(t[\'labels\'].get(\'job\') == \'butters-veg\' and t[\'health\'] == \'up\' for t in data[\'data\'][\'activeTargets\']); print(\'Prometheus metrics collection successful\')"'
+        }
+
+        echo 'Verifying Grafana health'
+
+        retry(5) {
+            sleep time: 5, unit: 'SECONDS'
+
+            bat 'kubectl --context minikube exec deployment/butters-veg -- python -c "import json, urllib.request; data=json.load(urllib.request.urlopen(\'http://grafana-service:3000/api/health\', timeout=10)); assert data[\'database\'] == \'ok\'; print(\'Grafana health check successful\')"'
+        }
+
+        echo 'Monitoring deployment successful'
+    }
+
 }
