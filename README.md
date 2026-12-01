@@ -174,6 +174,8 @@ There were several build failures as I tried to improve security after Trivy ide
 I changed the Docker base image to Alpine Linux, which significantly reduced the number of vulnerabilities. However, while the container passed the smoke test, Trivy continued to identify a vulnerability relating to an older version of setuptools referenced in pip's bundled SBOM.
 I modified my DockerFile to uninstall pip and setuptools from the runtime image. Build #32 was successful without relaxing the security requirements.
 
+During the Docker build, pip generates a warning regarding execution as the root user. I reviewed this warning and confirmed that it relates to the image construction process rather than the running application. I configured my DockerFile to run the application as a non-root user (appuser) and removed pip and setuptools from the final runtime image to reduce the attack surface.
+
 Deploy – Kubernetes and Minikube
 
 Minikube was used to create a local Kubernetes environment for deploying the Butters Veg application.
@@ -199,3 +201,5 @@ When I restarted my environment the following morning, I discovered that my Graf
 I tested the persistent storage by restarting both deployments and confirmed that historical metrics were retained.
 
 Finally, I updated my JenkinsFile to automate the deployment of the monitoring infrastructure and verify that both tools were functioning correctly. The pipeline completed successfully.
+
+Following the integration of all feature branches into main, I successfully executed the complete end-to-end Jenkins pipeline and saved the build results in my Evidence folder.
