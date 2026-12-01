@@ -33,3 +33,6 @@ venv/
 *.tfvars
 *.tfvars.json
 crash.log
+
+# Terraform migration backup
+Terraform/ButtersVegBackup.xlsx
