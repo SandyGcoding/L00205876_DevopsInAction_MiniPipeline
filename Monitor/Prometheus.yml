@@ -19,7 +19,7 @@ data:
         static_configs:
           - targets: ['butters-veg-service:80']
           
-alert.rules.yml: |
+  alert.rules.yml: |
     groups:
       - name: butters-veg-alerts
         rules:
