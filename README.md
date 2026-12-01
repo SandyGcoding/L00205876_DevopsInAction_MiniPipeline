@@ -209,3 +209,53 @@ Added Trigger to Jenkins File before pushing README to test a Build will be trig
 Build #41 was triggered by the updated README after Build #40. The build was successful. I documented this with screen shots and I have now added the complete console output from Jenkins
 
 I enabled branch protection on main to prevent direct changes and enforce the use of pull requests, including changes made by the repository administrator.
+
+**Deployment Improvement – Terraform**
+
+**Objective**
+Improve the existing functioning CI/CD pipeline by introducing Terraform for automated infrastructure management.
+
+**Rationale**
+I prioritised completing a functioning pipeline before introducing additional infrastructure automation. Following the successful release of v1.0.0, I identified deployment as an opportunity for continuous improvement.
+
+**Scope**
+- Introduce Terraform to manage the application deployment, service and persistent volume claim.
+- Integrate Terraform into the existing Jenkins pipeline.
+- Retain the existing security controls and monitoring infrastructure.
+- Protect existing stock data and securely manage Terraform state.
+
+**Acceptance Criteria**
+- Successful Terraform validation, planning and application.
+- Successful automated deployment through Jenkins.
+- Existing stock data retained.
+- Application and monitoring functionality maintained.
+- Successful end-to-end pipeline execution before merging into main.
+
+**Risk Management**
+Retain v1.0.0 as the stable baseline. Do not merge unsuccessful experimental changes into main.
+
+### Deploy – Terraform
+
+Having successfully implemented automated deployment using Kubernetes manifests, I decided to further improve my pipeline by introducing Terraform.
+
+I configured HCP Terraform to manage the infrastructure state remotely, using local execution to communicate with my Minikube cluster. I imported my existing Deployment, Service and Persistent Volume Claim rather than recreating the infrastructure.
+
+The initial Terraform plan identified three unintended security configuration changes. I amended Main.tf to retain the existing security settings before proceeding.
+
+Although the Terraform configuration passed validation, the initial deployment failed due to Windows line endings in the shell commands. I investigated the error, converted Main.tf to Unix (LF) format and added a .gitattributes file to prevent recurrence.
+
+The subsequent deployment was successful, and a further Terraform plan confirmed that no additional infrastructure changes were required. I also verified application functionality and the integrity of the existing stock data.
+
+The next step is to integrate Terraform into Jenkins, replacing the existing application deployment commands while retaining the automated monitoring deployment.
+
+#### Terraform Integration with Jenkins
+
+Following successful local testing, I updated my JenkinsFile to incorporate Terraform into the Deploy stage of my pipeline.
+
+Jenkins dynamically passes the approved Docker image reference to Terraform, eliminating the need for manual input. Authentication with HCP Terraform is managed securely through Jenkins credentials.
+
+I also introduced an automated safety check to prevent Terraform from applying plans that would delete or replace existing infrastructure.
+
+Terraform now manages the application Deployment, Service and Persistent Volume Claim, while kubectl continues to perform operational verification and manage the monitoring infrastructure.
+
+The complete pipeline was successfully tested on the Terraform branch before merging into main.

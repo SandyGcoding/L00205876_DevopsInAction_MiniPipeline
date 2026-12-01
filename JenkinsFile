@@ -169,50 +169,89 @@ node ('Sandy') {
             }
         }
     }
-	stage('Deploy - Kubernetes') {
-		echo 'Verifying Kubernetes connectivity'
-		bat 'kubectl --context minikube get nodes'
+    /*Replaced the existing deployment stage with Terraform*/
+    stage('Deploy - Terraform and Kubernetes') {
 
-		echo 'Verifying Kubernetes secret exists'
-		bat 'kubectl --context minikube get secret butters-veg-secret'
+    echo 'Verifying Terraform availability'
+    bat 'terraform version'
 
-		echo 'Configuring persistent storage'
-		bat 'kubectl --context minikube apply -f Deploy/PersistentStorage.yml'
+    echo 'Verifying Kubernetes connectivity'
+    bat 'kubectl --context minikube get nodes'
 
-		echo 'Configuring Kubernetes service'
-		bat 'kubectl --context minikube apply -f Deploy/Service.yml'
+    echo 'Verifying Kubernetes secret exists'
+    bat 'kubectl --context minikube get secret butters-veg-secret'
 
-		echo "Deploying approved image ${ReleaseImage}"
+    echo "Deploying approved image ${ReleaseImage}"
 
-		withEnv(["RELEASE_IMAGE=${ReleaseImage}"]) {
-			powershell '''
-				$Deployment = Get-Content Deploy/Deployment.yml -Raw
-				$Deployment = $Deployment.Replace(
-					'BUTTERS_VEG_IMAGE',
-					$env:RELEASE_IMAGE
-				)
+    withCredentials([
+        string(
+            credentialsId: 'TerraformToken',
+            /*Secure HCP authentication*/
+            variable: 'TF_TOKEN_app_terraform_io'
+        )
+    ]) {
 
-				$Deployment | kubectl --context minikube apply -f -
+        withEnv([
+            /*Dynamically supply the released Docker image*/
+            "TF_VAR_Image=${ReleaseImage}",
+            /*Adjust Terraform output for automation*/
+            "TF_IN_AUTOMATION=true"
+        ]) {
 
-				if ($LASTEXITCODE -ne 0) {
-					exit $LASTEXITCODE
-				}
-			'''
-		}
+            dir('Terraform') {
 
-		echo 'Waiting for deployment to complete'
-		bat 'kubectl --context minikube rollout status deployment/butters-veg --timeout=180s'
+                echo 'Initialising Terraform'
+                /*Prevent interactive prompts blocking Jenkins*/
+                bat 'terraform init -input=false'
 
-		echo 'Verifying deployment'
-		bat 'kubectl --context minikube get pods'
-		bat 'kubectl --context minikube get pvc'
-		bat 'kubectl --context minikube get services'
+                echo 'Validating infrastructure configuration'
+                bat 'terraform validate'
 
-		echo 'Verifying application responds successfully'
-		bat 'kubectl --context minikube exec deployment/butters-veg -- python -c "import urllib.request; print(urllib.request.urlopen(\'http://127.0.0.1:5000/\', timeout=10).status)"'
+                echo 'Planning infrastructure changes'
+                bat 'terraform plan -input=false -out="Deployment.tfplan"'
 
-		echo 'Butters Veg deployment successful'
-	}
+                echo 'Checking for destructive infrastructure changes'
+
+                /*Ensure Terraform applies the genrated plan*/
+                /*Automatically reject plans containing resource deletion or replacement*/
+                powershell '''
+                    $Plan = terraform show -json "Deployment.tfplan" | ConvertFrom-Json
+
+                    if ($LASTEXITCODE -ne 0) {
+                        exit $LASTEXITCODE
+                    }
+
+                    $Destructive = $Plan.resource_changes | Where-Object {
+                        $_.change.actions -contains 'delete'
+                    }
+
+                    if ($Destructive) {
+                        throw 'Destructive infrastructure changes detected'
+                    }
+
+                    Write-Output 'Infrastructure safety check passed'
+                '''
+
+                echo 'Applying approved infrastructure plan'
+                bat 'terraform apply -input=false "Deployment.tfplan"'
+            }
+        }
+    }
+
+    echo 'Waiting for deployment to complete'
+    bat 'kubectl --context minikube rollout status deployment/butters-veg --timeout=180s'
+
+    echo 'Verifying deployment'
+    bat 'kubectl --context minikube get pods'
+    bat 'kubectl --context minikube get pvc'
+    bat 'kubectl --context minikube get services'
+
+    echo 'Verifying application responds successfully'
+    bat 'kubectl --context minikube exec deployment/butters-veg -- python -c "import urllib.request; print(urllib.request.urlopen(\'http://127.0.0.1:5000/\', timeout=10).status)"'
+
+    echo 'Butters Veg deployment successful'
+}
+
 /*Add Monitoring with Prometheus and Grafana to the Kubernetes cluster for real-time metrics and visualization of the Butters Veg application performance.*/
     stage('Monitor - Prometheus and Grafana') {
 

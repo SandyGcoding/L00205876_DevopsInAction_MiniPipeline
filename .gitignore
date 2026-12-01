@@ -24,3 +24,15 @@ venv/
 
 # Environment files containing secrets
 .env
+
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+crash.log
+
+# Terraform migration backup
+Terraform/ButtersVegBackup.xlsx

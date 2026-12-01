@@ -1,0 +1,2 @@
+# Enforce Unix line endings for Terraform configuration
+*.tf text eol=lf
