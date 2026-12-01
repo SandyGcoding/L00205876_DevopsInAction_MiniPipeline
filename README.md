@@ -189,3 +189,13 @@ Following successful manual testing, the JenkinsFile was extended to automate th
 Kubernetes Secrets are used to provide the application's secret key without storing sensitive information in GitHub.
 The automated deployment was successful, and subsequent testing confirmed that business data was retained.
 This demonstrates automated deployment, application recovery and data persistence. The underlying Minikube cluster and Kubernetes Secret were provisioned manually.
+
+gMonitoring – Prometheus and Grafana
+
+I initially configured Prometheus and Grafana manually to gain a better understanding of both tools. I created four dashboard panels to monitor application availability, HTTP requests, response times and server errors. I also configured and successfully tested an alert for application unavailability.
+
+When I restarted my environment the following morning, I discovered that my Grafana dashboard and login settings had been lost. I therefore added persistent storage for both Grafana and Prometheus and automated the provisioning of the dashboard and data source.
+
+I tested the persistent storage by restarting both deployments and confirmed that historical metrics were retained.
+
+Finally, I updated my JenkinsFile to automate the deployment of the monitoring infrastructure and verify that both tools were functioning correctly. The pipeline completed successfully.
