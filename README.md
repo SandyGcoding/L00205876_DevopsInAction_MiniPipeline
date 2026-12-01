@@ -209,3 +209,27 @@ Added Trigger to Jenkins File before pushing README to test a Build will be trig
 Build #41 was triggered by the updated README after Build #40. The build was successful. I documented this with screen shots and I have now added the complete console output from Jenkins
 
 I enabled branch protection on main to prevent direct changes and enforce the use of pull requests, including changes made by the repository administrator.
+
+**Deployment Improvement – Terraform**
+
+**Objective**
+Improve the existing functioning CI/CD pipeline by introducing Terraform for automated infrastructure management.
+
+**Rationale**
+I prioritised completing a functioning pipeline before introducing additional infrastructure automation. Following the successful release of v1.0.0, I identified deployment as an opportunity for continuous improvement.
+
+**Scope**
+- Introduce Terraform to manage the application deployment, service and persistent volume claim.
+- Integrate Terraform into the existing Jenkins pipeline.
+- Retain the existing security controls and monitoring infrastructure.
+- Protect existing stock data and securely manage Terraform state.
+
+**Acceptance Criteria**
+- Successful Terraform validation, planning and application.
+- Successful automated deployment through Jenkins.
+- Existing stock data retained.
+- Application and monitoring functionality maintained.
+- Successful end-to-end pipeline execution before merging into main.
+
+**Risk Management**
+Retain v1.0.0 as the stable baseline. Do not merge unsuccessful experimental changes into main.
