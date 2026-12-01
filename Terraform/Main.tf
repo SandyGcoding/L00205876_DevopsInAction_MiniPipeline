@@ -17,7 +17,7 @@ resource "kubernetes_persistent_volume_claim_v1" "StockStorage" {
     }
   }
 
-#Protect the existing PVC against Terraform-planned destruction while this lifecycle rule remains configured.
+  #Protect the existing PVC against Terraform-planned destruction while this lifecycle rule remains configured.
   lifecycle {
     prevent_destroy = true
   }
@@ -35,7 +35,7 @@ resource "kubernetes_deployment_v1" "ButtersVeg" {
   spec {
     replicas = 1
 
-	#Preserve single-instance approach to Excel stock management.
+    #Preserve single-instance approach to Excel stock management.
     strategy {
       type = "Recreate"
     }
@@ -81,8 +81,8 @@ resource "kubernetes_deployment_v1" "ButtersVeg" {
         }
 
         container {
-          name  = "butters-veg"
-		  #Support dynamic image versioning through Jenkins.
+          name = "butters-veg"
+          #Support dynamic image versioning through Jenkins.
           image = var.Image
 
           command = [
@@ -120,14 +120,14 @@ resource "kubernetes_deployment_v1" "ButtersVeg" {
           name = "stock-storage"
 
           persistent_volume_claim {
-			#Create an implicit Terraform dependency between the deployment and persistent storage.
+            #Create an implicit Terraform dependency between the deployment and persistent storage.
             claim_name = kubernetes_persistent_volume_claim_v1.StockStorage.metadata[0].name
           }
         }
       }
     }
   }
-#Ensure	Terraform waits for the application deployment to complete.
+  #Ensure	Terraform waits for the application deployment to complete.
   wait_for_rollout = true
 }
 
